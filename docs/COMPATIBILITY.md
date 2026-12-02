@@ -3,8 +3,8 @@
 | Environment | Status | Evidence |
 |---|---|---|
 | Anki 26.09.4 (point version 260904), macOS | **Supported** | Automated headless suites (`full`, `v11`, `overlay_proof`) and on-screen acceptance tests |
-| Anki 26.09.4, Windows | **Supported (automated)** | GitHub Actions `windows-latest` runs the same headless suites |
-| Anki 26.09.4, Linux | **Supported (automated)** | GitHub Actions `ubuntu-24.04` runs the same headless suites |
+| Anki 26.09.4, Windows | **Supported (automated tests)** | GitHub Actions `windows-latest`: all headless suites pass. Anki draws no card flags on CI runners, so the 8 flag-display checks are verified on macOS only. Not yet tested on screen by the developer |
+| Anki 26.09.4, Linux | **Supported (automated tests)** | GitHub Actions `ubuntu-24.04`: all suites pass except one layout check: with every progress indicator on, the counts can overlap Previous/Next in a ~700 px-wide window ([#1](https://github.com/timmyar/exam-block-reviewer/issues/1), fix planned for 1.1.1). Not yet tested on screen by the developer |
 | Other Anki versions | **Not supported yet** | `manifest.json` restricts installs to 260904. The add-on uses reviewer internals that change between releases, so broader support will be added only once tested |
 | Retina / HiDPI, full screen, window resizing | Verified on macOS | On-screen acceptance A9 |
 | Screen readers | Partially verified | Controls carry ARIA roles and labels; not yet tested with VoiceOver or NVDA |
@@ -19,7 +19,7 @@
 | AnkiWeb sync | Unaffected; add-on data is local and does not sync |
 
 ## Other add-ons
-The 1.0 beta was tested alongside a large real-world add-on set (50/50 compatibility checks), including AnkiHub, AMBOSS, image-occlusion and dock-panel add-ons. That check is being repeated for 1.1. Side panels that other add-ons attach to the main window are hidden while the exam layout is active, and restored afterwards. Turn this off with *Hide other add-ons' side panels*.
+The 1.0 beta was tested alongside a large real-world add-on set (50/50 compatibility checks), including AnkiHub, AMBOSS, image-occlusion and dock-panel add-ons. 1.1 has not been re-checked against that set, so no compatibility claim is made for specific add-ons; please report any conflict as an issue. Side panels that other add-ons attach to the main window are hidden while the exam layout is active, and restored afterwards. Turn this off with *Hide other add-ons' side panels*.
 
 ## Private Anki interfaces
 The add-on wraps `Reviewer._answerCard`, `Reviewer.onEnterKey`, the toolbar `show` methods and the reviewer's `_showQuestion` / `_showAnswer` JavaScript hooks. All other integration uses public `gui_hooks`. Every wrapper passes straight through to Anki when the mode is off, and errors inside the add-on are caught so Anki keeps working.

@@ -2,9 +2,11 @@
 
 # Exam Block Reviewer
 
-**A free, open-source, exam-style study environment for Anki, built for medical students.**
+**A free, open-source exam mode for Anki: review the cards you already have in timed, exam-style blocks, with a focus mode and tag-based study analytics. Built for medical students (USMLE Step 1 / Step 2 CK, COMLEX, shelf exams) and anyone preparing for a high-stakes test.**
 
-Exam Block Reviewer shows your **existing** Anki cards inside a focused exam-style block layout. It adds study analytics built from your own Anki review history, so you can see exactly which topics need work. Anki still does everything that matters: it renders your cards, reveals answers and grades with its own Again / Hard / Good / Easy, your shortcuts, FSRS/SM-2 scheduling and undo.
+**Install:** in Anki, *Tools → Add-ons → Get Add-ons…* → code **`1892738469`** ([AnkiWeb page](https://ankiweb.net/shared/info/1892738469)) · [GitHub release](https://github.com/timmyar/exam-block-reviewer/releases/latest) · [Website](https://timmyar.github.io/exam-block-reviewer/)
+
+Works with any deck, including AnKing and your own cards. Exam Block Reviewer shows your **existing** Anki cards inside a focused exam-style block layout. It adds study analytics built from your own Anki review history, so you can see exactly which topics need work. Anki still does everything that matters: it renders your cards, reveals answers and grades with its own Again / Hard / Good / Easy, your shortcuts, FSRS/SM-2 scheduling and undo.
 
 > **Version 1.1.0.** Not affiliated with or endorsed by any exam board, question bank, deck author or resource company (including NBME, FSMB, UWorld, AMBOSS, AnKing, AnkiHub or Ankitects).
 
@@ -78,7 +80,7 @@ Automated tests prove that the collection is byte-identical after using the add-
 ## Install
 
 1. *File → Create Backup* in Anki.
-2. **AnkiWeb:** *Tools → Add-ons → Get Add-ons…* and paste the code from the AnkiWeb page. **Or GitHub:** download `exam_block_reviewer-<version>.ankiaddon` from [Releases](https://github.com/timmyar/exam-block-reviewer/releases), check its SHA-256 against `SHA256SUMS.txt`, and double-click it (or *Tools → Add-ons → Install from file…*).
+2. **AnkiWeb:** *Tools → Add-ons → Get Add-ons…* and paste the code **`1892738469`** ([AnkiWeb page](https://ankiweb.net/shared/info/1892738469)). **Or GitHub:** download `exam_block_reviewer-<version>.ankiaddon` from [Releases](https://github.com/timmyar/exam-block-reviewer/releases), check its SHA-256 against `SHA256SUMS.txt`, and double-click it (or *Tools → Add-ons → Install from file…*).
 3. Restart Anki, open a deck and click **Turn on Exam Block mode** (or *Tools → Exam Block mode*: ⌘⇧U on macOS, Ctrl+Shift+U on Windows, Ctrl+Alt+U on Linux).
 
 No setup is required. An optional welcome tour appears the first time you open Study Analytics.
@@ -91,7 +93,7 @@ No setup is required. An optional welcome tour appears the first time you open S
 
 ## Compatibility
 
-See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). In short: Anki **26.09.4** only; the package refuses to install on other versions. This release candidate was tested on macOS. Windows and Linux passed automated CI on 1.1.0-beta.1 and will be re-tested on this build before the stable release.
+See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). In short: Anki **26.09.4** only; the package refuses to install on other versions. 1.1.0 was tested on screen on macOS and passes the automated suites on Windows, macOS and Linux (one known Linux layout issue in very narrow windows, [#1](https://github.com/timmyar/exam-block-reviewer/issues/1)).
 
 ## Free, open source, and optional support
 
