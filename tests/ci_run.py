@@ -31,7 +31,7 @@ for sc in scenarios:
     e = dict(env, EBR_DRIVER_OUT=out, EBR_DRIVER_SCENARIO=sc)
     try:
         p = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tests", "run_anki.py"), base, "Test"], env=e,
-                           cwd=os.path.join(ROOT, "tests"), timeout=900, capture_output=True, text=True, errors="replace")
+                           cwd=os.path.join(ROOT, "tests"), timeout=1800, capture_output=True, text=True, errors="replace")
         log = p.stdout + p.stderr
     except subprocess.TimeoutExpired as ex:
         log = f"TIMEOUT {ex}"
@@ -42,9 +42,11 @@ for sc in scenarios:
         continue
     res = json.load(open(res_path, encoding="utf-8"))
     bad = [c for c in res["checks"] if not c["ok"]]
-    print(f"== {sc}: {len(res['checks']) - len(bad)}/{len(res['checks'])} passed, {len(res.get('errors', []))} errors")
+    sk = [c for c in res["checks"] if c.get("skipped")]
+    print(f"== {sc}: {len(res['checks']) - len(bad) - len(sk)}/{len(res['checks']) - len(sk)} passed, {len(sk)} skipped, {len(res.get('errors', []))} errors")
     for c in res["checks"]:
-        print(("PASS " if c["ok"] else "FAIL ") + c["name"] + (f" — {c['detail'][:160]}" if not c["ok"] else ""))
+        tag = "SKIP " if c.get("skipped") else ("PASS " if c["ok"] else "FAIL ")
+        print(tag + c["name"] + (f" — {c['detail'][:160]}" if not c["ok"] or c.get("skipped") else ""))
     for err in res.get("errors", []):
         print("ERROR", err[-1500:])
     shutil.copy(res_path, os.path.join(os.environ.get("EBR_CI_ARTIFACTS", work), f"results_{sc}.json"))

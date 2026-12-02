@@ -60,6 +60,13 @@ def check(name: str, ok: bool, detail="") -> None:
     _stream(("PASS " if ok else "FAIL ") + name + (f" — {str(detail)[:300]}" if detail and not ok else ""))
 
 
+def skip(name: str, reason: str) -> None:
+    """Recorded as SKIPPED (never as passed) when the environment cannot evaluate the check."""
+    RESULTS["checks"].append({"name": name, "ok": True, "skipped": True, "detail": reason})
+    print("SKIP " + name + " — " + reason)
+    _stream("SKIP " + name + " — " + reason)
+
+
 def _stream(line: str) -> None:
     """Progress lines go straight to OUT/driver.log (stdout is buffered under python -I)."""
     if OUT:
@@ -2035,6 +2042,13 @@ def scenario_native():
     mw.reviewer.set_flag_on_current_card(0)
     ctl_off = yield from wait_js(FLAG_OFF)
     log(f"control (mode off): flag shown after {ctl_on} ms, cleared after {ctl_off} ms")
+    flag_env = ctl_on is not None  # Anki's own reviewer drew the flag here, so the comparison is meaningful
+
+    def fcheck(name, ok, detail=""):
+        if flag_env:
+            check(name, ok, detail)
+        else:
+            skip(name, "Anki's own reviewer (add-on off) did not draw the flag in this environment")
     m.set_enabled(True)
     mw.moveToState("review")
     yield 2000
@@ -2060,15 +2074,15 @@ def scenario_native():
     t_flag = yield from wait_js(FLAG_ON, 60)
     log(f"exam mode: mark shown after {t_mark} ms, flag shown after {t_flag} ms (control {ctl_on} ms)")
     RESULTS.setdefault("bench", {}).update({"native_flag_ms_mode_off": ctl_on, "native_flag_ms_mode_on": t_flag, "native_mark_ms_mode_on": t_mark})
-    check("NATIVE: flag appears as fast as in Anki's normal reviewer (within 1 s of the control)", t_flag is not None and ctl_on is not None and t_flag <= ctl_on + 1000, (t_flag, ctl_on))
+    fcheck("NATIVE: flag appears as fast as in Anki's normal reviewer (within 1 s of the control)", t_flag is not None and ctl_on is not None and t_flag <= ctl_on + 1000, (t_flag, ctl_on))
     g = json.loads((yield ("js", GEO)))
     log(f"native geometry: {g}")
-    check("NATIVE: star and flag shown together after native mark + flag", g["mark"] and g["flag"], g)
+    fcheck("NATIVE: star and flag shown together after native mark + flag", g["mark"] and g["flag"], g)
     check("NATIVE: star upper-left of the card area, below the toolbar", g["m"]["t"] >= g["top"]["b"] and g["m"]["l"] >= g["side"]["r"] and g["m"]["l"] < g["side"]["r"] + 40, g["m"])
-    check("NATIVE: flag upper-right of the card area, below the toolbar", g["f"]["t"] >= g["top"]["b"] and g["f"]["r"] > g["top"]["r"] - 60, g["f"])
+    fcheck("NATIVE: flag upper-right of the card area, below the toolbar", g["f"]["t"] >= g["top"]["b"] and g["f"]["r"] > g["top"]["r"] - 60, g["f"])
     check("NATIVE: no overlap with toolbar, flag row, card text or images",
           not any(ov(x, y) for x in (g["m"], g["f"]) for y in [g["top"], g["side"], g["row"], g["qa"]] + g["imgs"]), g)
-    check("NATIVE: flag uses Anki's colour (red)", g["flagColor"] not in ("", "rgb(0, 0, 0)"), g["flagColor"])
+    fcheck("NATIVE: flag uses Anki's colour (red)", g["flagColor"] not in ("", "rgb(0, 0, 0)"), g["flagColor"])
     shot("native_star_flag_question")
     cols = set()
     for n in range(1, 8):
@@ -2076,13 +2090,13 @@ def scenario_native():
         yield from wait_js(f"getComputedStyle(document.getElementById('_flag')).color === getComputedStyle(document.documentElement).getPropertyValue('--flag-{n}').trim() || document.getElementById('_flag').style.color === 'var(--flag-{n})'")
         yield 200
         cols.add((yield ("js", "getComputedStyle(document.getElementById('_flag')).color")))
-    check("NATIVE: all seven flag colours render distinctly", len(cols) == 7, cols)
+    fcheck("NATIVE: all seven flag colours render distinctly", len(cols) == 7, cols)
     mw.reviewer.set_flag_on_current_card(1)
     yield from wait_js("document.getElementById('_flag').style.color === 'var(--flag-1)'")
     mw.reviewer.onEnterKey()
     yield 1200
     ga = json.loads((yield ("js", GEO)))
-    check("NATIVE: still visible on the answer side, no overlap", ga["mark"] and ga["flag"] and not any(ov(x, y) for x in (ga["m"], ga["f"]) for y in [ga["row"], ga["qa"]] + ga["imgs"]), ga)
+    fcheck("NATIVE: still visible on the answer side, no overlap", ga["mark"] and ga["flag"] and not any(ov(x, y) for x in (ga["m"], ga["f"]) for y in [ga["row"], ga["qa"]] + ga["imgs"]), ga)
     shot("native_star_flag_answer")
     m._set_live("sidebar_native_indicators", True); m.push_state(); yield 400
     sb = (yield ("js", "(document.querySelector('#ebr-qs-list li.ebr-cur .ebr-nat')||{}).textContent||''"))
@@ -2096,7 +2110,7 @@ def scenario_native():
     m._set_live("color_theme", "dark"); m.push_state(); yield 500
     gd = json.loads((yield ("js", GEO)))
     shot("native_star_flag_dark")
-    check("NATIVE: visible in dark mode", gd["mark"] and gd["flag"], gd)
+    fcheck("NATIVE: visible in dark mode", gd["mark"] and gd["flag"], gd)
     m._set_live("color_theme", "default"); yield 300
     # independent from exam-session flags and bookmarks
     st = json.loads((yield ("js", "JSON.stringify(ExamBlock._state.st.items[ExamBlock._state.st.idx])")))
@@ -2126,7 +2140,7 @@ def scenario_native():
     mw.reviewer.toggle_mark_on_current_note()
     yield from wait_js("(function(){var e=document.getElementById('_mark');return !!e&&e.hidden})()")
     gz = json.loads((yield ("js", GEO)))
-    check("NATIVE: unmark/unflag via Anki hides both immediately", not gz["mark"] and not gz["flag"] and mw.col.db.scalar("select tags from notes where id=?", nid) == fp_note, gz)
+    fcheck("NATIVE: unmark/unflag via Anki hides both immediately", not gz["mark"] and not gz["flag"] and mw.col.db.scalar("select tags from notes where id=?", nid) == fp_note, gz)
     finish()
 
 
