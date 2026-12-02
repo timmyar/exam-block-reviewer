@@ -1,0 +1,356 @@
+{
+ "meta": {
+  "name": "Exam Block reference ranges",
+  "version": "1.0 (Wikipedia rev 1374126566)",
+  "license": "CC BY-SA 4.0",
+  "attribution": "Adapted from “Reference ranges for blood tests”, Wikipedia contributors",
+  "source_url": "https://en.wikipedia.org/w/index.php?title=Reference_ranges_for_blood_tests&oldid=1374126566",
+  "source_revision_timestamp": "2026-09-10T00:48:33Z",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Selected analytes, original categories/order, second unit computed from documented factors; values used only where cited to a non-exam-prep source.",
+  "disclaimer": "General adult reference ranges. Labs, methods and populations differ. Not exam-specific, not for clinical decisions.",
+  "validation": {
+   "automated": "see docs/LAB_DATA.md",
+   "clinical_review": "pending"
+  },
+  "schema": "rows: [category, test, conventional, si, indent(0|1)]"
+ },
+ "rows": [
+  [
+   "Electrolytes & kidney",
+   "Sodium",
+   "137–145 mEq/L",
+   "137–145 mmol/L",
+   0
+  ],
+  [
+   "Electrolytes & kidney",
+   "Potassium",
+   "3.5–5.0 mEq/L",
+   "3.5–5.0 mmol/L",
+   0
+  ],
+  [
+   "Electrolytes & kidney",
+   "Chloride",
+   "98–106 mEq/L",
+   "98–106 mmol/L",
+   0
+  ],
+  [
+   "Electrolytes & kidney",
+   "Total CO₂ (venous)",
+   "23–30 mEq/L",
+   "23–30 mmol/L",
+   0
+  ],
+  [
+   "Electrolytes & kidney",
+   "Calcium, total",
+   "8.8–10.0 mg/dL",
+   "2.2–2.5 mmol/L",
+   0
+  ],
+  [
+   "Electrolytes & kidney",
+   "Calcium, ionized",
+   "4.41–5.21 mg/dL",
+   "1.10–1.30 mmol/L",
+   0
+  ],
+  [
+   "Electrolytes & kidney",
+   "Magnesium",
+   "1.7–2.3 mg/dL",
+   "0.7–0.95 mmol/L",
+   0
+  ],
+  [
+   "Electrolytes & kidney",
+   "Urea",
+   "8–20 mg/dL (as BUN)",
+   "3.0–7.0 mmol/L",
+   0
+  ],
+  [
+   "Electrolytes & kidney",
+   "Creatinine",
+   "0.68–1.02 mg/dL",
+   "60–90 μmol/L",
+   0
+  ],
+  [
+   "Electrolytes & kidney",
+   "Osmolality",
+   "280–296 mOsm/kg",
+   "280–296 mOsm/kg",
+   0
+  ],
+  [
+   "Glucose & metabolism",
+   "Glucose, plasma (fasting)",
+   "72–108 mg/dL",
+   "4.0–6.0 mmol/L",
+   0
+  ],
+  [
+   "Glucose & metabolism",
+   "Lactate (venous)",
+   "4.5–19.8 mg/dL",
+   "0.5–2.2 mmol/L",
+   0
+  ],
+  [
+   "Glucose & metabolism",
+   "Ammonia",
+   "17–60 μg/dL",
+   "10–35 μmol/L",
+   0
+  ],
+  [
+   "Liver & pancreas",
+   "ALT",
+   "7–56 U/L",
+   "7–56 U/L",
+   0
+  ],
+  [
+   "Liver & pancreas",
+   "AST",
+   "15–36 U/L",
+   "0.25–0.60 μkat/L",
+   0
+  ],
+  [
+   "Liver & pancreas",
+   "Alkaline phosphatase",
+   "36–108 U/L",
+   "0.6–1.8 μkat/L",
+   0
+  ],
+  [
+   "Liver & pancreas",
+   "GGT",
+   "8–40 U/L",
+   "8–40 U/L",
+   0
+  ],
+  [
+   "Liver & pancreas",
+   "Protein, total",
+   "6.3–8.4 g/dL",
+   "63–84 g/L",
+   0
+  ],
+  [
+   "Liver & pancreas",
+   "Amylase",
+   "30–110 U/L",
+   "30–110 U/L",
+   0
+  ],
+  [
+   "Liver & pancreas",
+   "Lipase",
+   "10–150 U/L",
+   "10–150 U/L",
+   0
+  ],
+  [
+   "Liver & pancreas",
+   "Creatine kinase",
+   "38–174 U/L",
+   "38–174 U/L",
+   0
+  ],
+  [
+   "Iron studies",
+   "Iron (male)",
+   "65–176 μg/dL",
+   "11.6–31.5 μmol/L",
+   0
+  ],
+  [
+   "Iron studies",
+   "Iron (female)",
+   "50–170 μg/dL",
+   "9.0–30.4 μmol/L",
+   0
+  ],
+  [
+   "Iron studies",
+   "TIBC",
+   "240–450 μg/dL",
+   "43–81 μmol/L",
+   0
+  ],
+  [
+   "Iron studies",
+   "Transferrin",
+   "204–360 mg/dL",
+   "2.04–3.60 g/L",
+   0
+  ],
+  [
+   "Iron studies",
+   "Transferrin saturation",
+   "20–50 %",
+   "20–50 %",
+   0
+  ],
+  [
+   "Iron studies",
+   "Ferritin (male / postmenopausal)",
+   "12–300 ng/mL",
+   "12–300 μg/L",
+   0
+  ],
+  [
+   "Iron studies",
+   "Ferritin (premenopausal)",
+   "12–150 ng/mL",
+   "12–150 μg/L",
+   0
+  ],
+  [
+   "Thyroid & adrenal",
+   "TSH",
+   "0.4–4.0 μU/mL",
+   "0.4–4.0 mU/L",
+   0
+  ],
+  [
+   "Thyroid & adrenal",
+   "Free T4",
+   "0.78–1.79 ng/dL",
+   "10–23 pmol/L",
+   0
+  ],
+  [
+   "Thyroid & adrenal",
+   "Cortisol (morning)",
+   "5–25 μg/dL",
+   "140–700 nmol/L",
+   0
+  ],
+  [
+   "Blood count",
+   "Hemoglobin (male)",
+   "13.2–16.2 g/dL",
+   "132–162 g/L",
+   0
+  ],
+  [
+   "Blood count",
+   "Hematocrit (male)",
+   "39–50 %",
+   "0.39–0.50 L/L",
+   0
+  ],
+  [
+   "Blood count",
+   "MCV",
+   "82–102 μm³",
+   "82–102 fL",
+   0
+  ],
+  [
+   "Blood count",
+   "MCH",
+   "27–33 pg/cell",
+   "27–33 pg",
+   0
+  ],
+  [
+   "Blood count",
+   "RDW",
+   "11.5–14.5 %",
+   "11.5–14.5 %",
+   0
+  ],
+  [
+   "Blood count",
+   "Red blood cells (male)",
+   "4.3–5.7 million/mm³",
+   "4.3–5.7 ×10¹²/L",
+   0
+  ],
+  [
+   "Blood count",
+   "White blood cells",
+   "3500–10000 /mm³",
+   "3.5–10.0 ×10⁹/L",
+   0
+  ],
+  [
+   "Blood count",
+   "Platelets",
+   "150000–450000 /mm³",
+   "150–450 ×10⁹/L",
+   0
+  ],
+  [
+   "Blood count",
+   "Reticulocytes (absolute)",
+   "26000–130000 /mm³",
+   "26–130 ×10⁹/L",
+   0
+  ],
+  [
+   "Blood count",
+   "Mean platelet volume",
+   "7.4–10.4 fL",
+   "7.4–10.4 fL",
+   0
+  ],
+  [
+   "Coagulation",
+   "Prothrombin time",
+   "11.0–13.5 s",
+   "11–13.5 s",
+   0
+  ],
+  [
+   "Coagulation",
+   "aPTT",
+   "30–45 s",
+   "30–45 s",
+   0
+  ],
+  [
+   "Coagulation",
+   "Fibrinogen",
+   "200–420 mg/dL",
+   "2.0–4.2 g/L",
+   0
+  ],
+  [
+   "Blood gases (arterial)",
+   "pH",
+   "7.34–7.44",
+   "7.34–7.44",
+   0
+  ],
+  [
+   "Blood gases (arterial)",
+   "PaO₂",
+   "75–100 mmHg",
+   "10.0–13.3 kPa",
+   0
+  ],
+  [
+   "Blood gases (arterial)",
+   "PaCO₂",
+   "35–45 mmHg",
+   "4.7–6.0 kPa",
+   0
+  ],
+  [
+   "Blood gases (arterial)",
+   "O₂ saturation",
+   "95–100 %",
+   "95–100 %",
+   0
+  ]
+ ]
+}

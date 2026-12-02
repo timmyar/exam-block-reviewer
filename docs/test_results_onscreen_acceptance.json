@@ -1,0 +1,171 @@
+{
+ "checks": [
+  {
+   "name": "A1 Tools-menu toggle on + Study shows exam layout around Anki's card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A9 Retina/HiDPI: window renders at its screen's native density (2x screen used when available)",
+   "ok": true,
+   "detail": "dpr=2.0 size=2732x1720 screens=[('Built-in Retina Display', 2.0), ('LG FULL HD (1)', 1.0), ('LG FULL HD (2)', 1.0)]"
+  },
+  {
+   "name": "AUDIO: card audio autoplays in Exam Block mode",
+   "ok": true,
+   "detail": "[\"SoundOrVideoTag(filename='ebr_tone.wav')\"]"
+  },
+  {
+   "name": "AUDIO: Anki replay button present in the card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "AUDIO: R (replay) works in Exam Block mode",
+   "ok": true,
+   "detail": "1->2"
+  },
+  {
+   "name": "A2 Space + 3 rate natively (3 reviews logged, same as control)",
+   "ok": true,
+   "detail": "control=3 ebr=3"
+  },
+  {
+   "name": "INTEGRITY: deck changes with the mode on == unmodified-reviewer control, and only native study counters",
+   "ok": true,
+   "detail": "control=['mod', 'newToday', 'timeToday'] ebr=['mod', 'newToday', 'timeToday']"
+  },
+  {
+   "name": "A3 undo returns the card and the sidebar slot",
+   "ok": false,
+   "detail": "3->4"
+  },
+  {
+   "name": "A4 flag, highlight, strikeout, notes work",
+   "ok": true,
+   "detail": "[1, 1, 'ebr-cur ebr-unans ebr-marked ebr-hasnote']"
+  },
+  {
+   "name": "A4 note content unchanged in the collection",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A5 previous card read-only; rating key does not grade",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A6 labs import + cross-category search + SI column",
+   "ok": true,
+   "detail": "Syn2\tConventional\tSI\nBeta marker\t3-4 mg/dL\t30-40 umol/L"
+  },
+  {
+   "name": "A6 official link requests only https://www.nbme.org/laboratory-values",
+   "ok": true,
+   "detail": "['https://www.nbme.org/laboratory-values']"
+  },
+  {
+   "name": "A6 Clear removes imported data and restores the bundled dataset",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A7 calculator 7x6=42; pause/end/settings never grade",
+   "ok": true,
+   "detail": "42"
+  },
+  {
+   "name": "A12 F6 focuses the exam toolbar; Tab moves between controls",
+   "ok": true,
+   "detail": "ebr-prev -> ebr-next"
+  },
+  {
+   "name": "A12 Enter on a focused sidebar card opens it (no reveal, no grading)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A12 Alt+S opens Settings with focus on a menu item; arrows move",
+   "ok": true,
+   "detail": "menuitem / Theme"
+  },
+  {
+   "name": "A12 digits typed while the calculator has focus go to the calculator, never grade",
+   "ok": true,
+   "detail": "disp=12"
+  },
+  {
+   "name": "A12 End dialog: role=dialog, aria-modal, labelled, focus starts inside and is trapped; Esc closes",
+   "ok": true,
+   "detail": "['dialog', 'true', 'End this session?', True]"
+  },
+  {
+   "name": "A12 after leaving exam controls, Space/3 rate normally again",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "A8 100 cards in one session with no exceptions",
+   "ok": false,
+   "detail": "rated=0 in 28s errors=0 Block 1 of ~1"
+  },
+  {
+   "name": "A9 fullscreen toggles and layout adapts to a small window",
+   "ok": true,
+   "detail": "fullscreen=True layout=[945, 945, 1024]"
+  },
+  {
+   "name": "A10 Tools-menu toggle off restores the normal reviewer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "DISABLE: add-on marked disabled",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A11 uninstall removes the add-on folder",
+   "ok": true,
+   "detail": "<local-temp-path>"
+  },
+  {
+   "name": "NO Python exceptions during the whole acceptance run",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "timing": {},
+ "errors": [],
+ "shots": [
+  "A1_question",
+  "A4_flag_highlight_notes",
+  "A7_settings_variants",
+  "A9_fullscreen",
+  "A9_small_window",
+  "A10_off"
+ ],
+ "events": [
+  "dismissing first-run dialog: QMessageBox ''",
+  "active window after activation: AnkiQt",
+  "screens: [('Built-in Retina Display', 2.0), ('LG FULL HD (1)', 1.0), ('LG FULL HD (2)', 1.0)]; window on: Built-in Retina Display",
+  "shot A1_question 2732x1720",
+  "deck keys changed by 3 native ratings: control(mode off)=['mod', 'newToday', 'timeToday'] exam-block=['mod', 'newToday', 'timeToday']",
+  "dialogs before undo: []",
+  "dialogs after undo: []",
+  "shot A4_flag_highlight_notes 2732x1720",
+  "shot A7_settings_variants 2732x1720",
+  "dialogs after calculator test: []",
+  "dialogs after re-rating attempt: [\"QMessageBox: 'not at top of queue'\"]; focusKind=''",
+  "shot A9_fullscreen 3024x1898",
+  "shot A9_small_window 2048x1400",
+  "shot A10_off 2048x1400",
+  "key delivery: {'os-event': 14, 'shortcut-signal': 221}; fullscreen exercised: True"
+ ],
+ "key_delivery": {
+  "os-event": 14,
+  "shortcut-signal": 221
+ },
+ "fullscreen_exercised": true
+}

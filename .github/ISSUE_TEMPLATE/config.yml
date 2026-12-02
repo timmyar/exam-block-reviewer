@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and help (email)
+    url: mailto:examblockreview@gmail.com
+    about: For install help and how-to questions. Please never send card content or collection files.
+  - name: Security issue (private)
+    url: https://github.com/timmyar/exam-block-reviewer/security/advisories/new
+    about: Report vulnerabilities privately, not as a public issue.

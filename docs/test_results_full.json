@@ -1,0 +1,364 @@
+{
+ "checks": [
+  {
+   "name": "normal mode: Anki toolbars visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "normal mode: reviewer page has no EBR markup",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "EBR: Anki top toolbar hidden",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "EBR: Anki bottom bar hidden",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "EBR: exam chrome built and #qa moved into canvas",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "EBR: toggling did not grade the current card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "EBR: other add-ons' side panels hidden while active",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "EBR: item counter starts at 1",
+   "ok": true,
+   "detail": "Card 1 of 20 | 1 / 20"
+  },
+  {
+   "name": "EBR: Space reveals answer (native)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "EBR: four native rating buttons shown",
+   "ok": true,
+   "detail": "Again|Hard|Good|Easy"
+  },
+  {
+   "name": "EBR: native intervals shown on rating buttons",
+   "ok": true,
+   "detail": "<\u20681\u2069m|<\u20686\u2069m|<\u206810\u2069m|\u20683\u2069d"
+  },
+  {
+   "name": "EBR: clicking Good records exactly one review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "EBR: review logged for the right card with ease 3",
+   "ok": true,
+   "detail": "[1796052305478, 3]"
+  },
+  {
+   "name": "EBR: item counter advanced",
+   "ok": true,
+   "detail": "Card 2 of 20"
+  },
+  {
+   "name": "EBR: Mark Question shows red flag in sidebar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "EBR: drag-select creates yellow highlight (and Alt = strikeout)",
+   "ok": true,
+   "detail": "1,1"
+  },
+  {
+   "name": "EBR: highlight colour is #FFFF00",
+   "ok": true,
+   "detail": "rgb(255, 255, 0)"
+  },
+  {
+   "name": "EBR: highlights/strikeouts carried over to the answer side",
+   "ok": true,
+   "detail": "[1, 1]"
+  },
+  {
+   "name": "EBR: highlight/mark did not modify the note",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "EBR: typing '1 3e' in Notes neither grades nor reveals",
+   "ok": true,
+   "detail": "textarea='1 3e' state=answer"
+  },
+  {
+   "name": "EBR: saved note indicated in sidebar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "EBR: Labs panel shows the bundled CC BY-SA dataset with source attribution",
+   "ok": true,
+   "detail": "[8, 'Source: Exam Block reference ranges 1.0 (Wikipedia rev 1374126566) \u00b7 CC BY-SA 4.0 \u00b7 Adapted from \u201cReference ranges for blood tests\u201d, Wikipedia contributors \u2014 General adult reference ranges. Labs, methods and populations differ. Not exam-specific, not for clinical decisions.']"
+  },
+  {
+   "name": "EBR: official NBME link shown (opens externally, no data copied)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "EBR: CSV import parses rows (header/comments skipped)",
+   "ok": true,
+   "detail": "[['Synthetic panel A', 'Zeta analyte', '1-2 mg/dL', '10-20 umol/L', 0], ['Synthetic panel A', 'Zeta analyte sub-row', '3-4 mg/dL', '30-40 umol/L', 1], ['Synthetic panel B', 'Omega marker', '5-6 U/L', '5-6 U/L', 0]]"
+  },
+  {
+   "name": "EBR: imported categories become tabs",
+   "ok": true,
+   "detail": "Synthetic panel A|Synthetic panel B"
+  },
+  {
+   "name": "EBR: search across categories + SI column",
+   "ok": true,
+   "detail": "Synthetic panel B\tConventional\tSI\nOmega marker\t5-6 U/L\t5-6 U/L"
+  },
+  {
+   "name": "EBR: clearing an import falls back to the bundled dataset",
+   "ok": true,
+   "detail": "Source: Exam Block reference ranges 1.0 (Wikipedia rev 1374126566) \u00b7 CC BY-SA 4.0 \u00b7 Adapted from \u201cReference ranges for blood tests\u201d, Wikipedia contributors \u2014 General adult reference ranges. Labs, methods and populations differ. Not exam-specific, not for clinical decisions."
+  },
+  {
+   "name": "EBR: bundled dataset searchable (sodium, conventional + SI)",
+   "ok": true,
+   "detail": "Electrolytes & kidney\tConventional\tSI\nSodium\t137\u2013145 mEq/L\t137\u2013145 mmol/L"
+  },
+  {
+   "name": "EBR: calculator 12 x 3 = 36",
+   "ok": true,
+   "detail": "36"
+  },
+  {
+   "name": "EBR: calculator \u221a36 = 6",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "name": "EBR: Previous opens read-only view of last rated item",
+   "ok": true,
+   "detail": "501"
+  },
+  {
+   "name": "EBR: rating key in read-only view does not grade",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "EBR: rating key in read-only view returns to the live item",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "EBR: undo returns to the previous item slot",
+   "ok": true,
+   "detail": "17->18->17"
+  },
+  {
+   "name": "EBR: lock pauses the card's answer timer",
+   "ok": true,
+   "detail": "timer shifted 1.55s"
+  },
+  {
+   "name": "EBR: Keep reviewing keeps reviewing, nothing graded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "EBR: blocks roll over automatically (continuous review)",
+   "ok": true,
+   "detail": "Block 2 of ~2 / Card 1 of 20"
+  },
+  {
+   "name": "after disable: Anki toolbars restored",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "after disable: other add-ons' side panels restored",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "after disable: reviewer page has no EBR markup",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "integrity: notes unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "integrity: notetypes unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "integrity: templates unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "integrity: fields unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "integrity: decks unchanged (excl. native study counters)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "integrity: deck_config unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "integrity: tags unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "integrity: note_count unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "integrity: card_count unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "integrity: only rated cards (and Anki's own sibling burying) changed",
+   "ok": true,
+   "detail": "changed=29 rated=29 sibling-buries=0 unexplained=[]"
+  }
+ ],
+ "timing": {
+  "normal_js_question_render_ms": {
+   "n": 8,
+   "median": 0.5,
+   "p90": 0.6,
+   "max": 0.9
+  },
+  "normal_js_answer_render_ms": {
+   "n": 9,
+   "median": 1,
+   "p90": 1.6,
+   "max": 1.7
+  },
+  "ebr_js_question_render_ms": {
+   "n": 22,
+   "median": 0.8,
+   "p90": 1,
+   "max": 9.3
+  },
+  "ebr_js_answer_render_ms": {
+   "n": 21,
+   "median": 2,
+   "p90": 2.4,
+   "max": 2.8
+  },
+  "normal_end_to_end_reveal_ms": {
+   "n": 8,
+   "median": 53.1,
+   "p90": 53.2,
+   "max": 53.8
+  },
+  "normal_end_to_end_next_card_ms": {
+   "n": 8,
+   "median": 53.4,
+   "p90": 55.9,
+   "max": 57.4
+  },
+  "ebr_end_to_end_reveal_ms": {
+   "n": 14,
+   "median": 54.3,
+   "p90": 56.0,
+   "max": 56.7
+  },
+  "ebr_end_to_end_next_card_ms": {
+   "n": 14,
+   "median": 54.2,
+   "p90": 56.9,
+   "max": 3151.3
+  },
+  "python_showQuestion_ms": {
+   "n": 34,
+   "median": 0.7,
+   "p90": 1.4,
+   "max": 2.8
+  }
+ },
+ "errors": [],
+ "shots": [
+  "before_normal_question",
+  "before_normal_answer",
+  "ebr_q1_question",
+  "ebr_window",
+  "ebr_q1_answer",
+  "ebr_q2_mark_highlight",
+  "ebr_notes",
+  "ebr_lab_empty",
+  "ebr_lab_imported_search_si",
+  "ebr_calculator",
+  "ebr_settings_menu",
+  "ebr_table_question",
+  "ebr_table_answer",
+  "ebr_image_question",
+  "ebr_image_answer",
+  "ebr_previous_readonly",
+  "ebr_lock",
+  "ebr_end_block_dialog",
+  "ebr_timed",
+  "ebr_dark_theme",
+  "ebr_text_150",
+  "ebr_block2",
+  "after_disable_normal"
+ ],
+ "events": [
+  "shot before_normal_question 1366x878",
+  "shot before_normal_answer 1366x878",
+  "visible add-on docks before Exam Block mode: []",
+  "shot ebr_q1_question 1366x768",
+  "shot ebr_window 1366x788",
+  "shot ebr_q1_answer 1366x768",
+  "shot ebr_q2_mark_highlight 1366x768",
+  "shot ebr_notes 1366x768",
+  "shot ebr_lab_empty 1366x768",
+  "shot ebr_lab_imported_search_si 1366x768",
+  "shot ebr_calculator 1366x768",
+  "shot ebr_settings_menu 1366x768",
+  "shot ebr_table_question 1366x768",
+  "shot ebr_table_answer 1366x768",
+  "shot ebr_image_question 1366x768",
+  "shot ebr_image_answer 1366x768",
+  "card classes seen: ['image', 'table', 'text']",
+  "shot ebr_previous_readonly 1366x768",
+  "shot ebr_lock 1366x768",
+  "shot ebr_end_block_dialog 1366x768",
+  "shot ebr_timed 1366x768",
+  "shot ebr_dark_theme 1366x768",
+  "shot ebr_text_150 1366x768",
+  "after rollover: Block 2 of ~2 / Card 1 of 20",
+  "shot ebr_block2 1366x768",
+  "shot after_disable_normal 1366x788"
+ ]
+}

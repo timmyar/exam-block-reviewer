@@ -1,0 +1,11 @@
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+meta.json
+user_files/
+*.anki2
+*.colpkg
+*.apkg
+testenv/
+tools/private_terms.txt

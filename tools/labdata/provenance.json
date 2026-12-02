@@ -1,0 +1,654 @@
+{
+ "meta": {
+  "name": "Exam Block reference ranges",
+  "version": "1.0 (Wikipedia rev 1374126566)",
+  "license": "CC BY-SA 4.0",
+  "attribution": "Adapted from “Reference ranges for blood tests”, Wikipedia contributors",
+  "source_url": "https://en.wikipedia.org/w/index.php?title=Reference_ranges_for_blood_tests&oldid=1374126566",
+  "source_revision_timestamp": "2026-09-10T00:48:33Z",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Selected analytes, original categories/order, second unit computed from documented factors; values used only where cited to a non-exam-prep source.",
+  "disclaimer": "General adult reference ranges. Labs, methods and populations differ. Not exam-specific, not for clinical decisions.",
+  "validation": {
+   "automated": "see docs/LAB_DATA.md",
+   "clinical_review": "pending"
+  },
+  "schema": "rows: [category, test, conventional, si, indent(0|1)]"
+ },
+ "provenance": [
+  {
+   "test": "Sodium",
+   "wikipedia_row": "Sodium",
+   "source_value": "137–145 mmol/L",
+   "lower_refs": [
+    "uppsala",
+    "southwest"
+   ],
+   "upper_refs": [
+    "uppsala",
+    "southwest"
+   ],
+   "conversion": "×1 → mEq/L",
+   "note": ""
+  },
+  {
+   "test": "Potassium",
+   "wikipedia_row": "Potassium",
+   "source_value": "3.5–5.0 mmol/L",
+   "lower_refs": [
+    "uppsala"
+   ],
+   "upper_refs": [
+    "uppsala",
+    "southwest"
+   ],
+   "conversion": "×1 → mEq/L",
+   "note": ""
+  },
+  {
+   "test": "Chloride",
+   "wikipedia_row": "Chloride",
+   "source_value": "98–106 mmol/L",
+   "lower_refs": [
+    "merck"
+   ],
+   "upper_refs": [
+    "merck"
+   ],
+   "conversion": "×1 → mEq/L",
+   "note": ""
+  },
+  {
+   "test": "Total CO₂ (venous)",
+   "wikipedia_row": "Absolute content of carbon dioxide",
+   "source_value": "23–30 mmol/L",
+   "lower_refs": [
+    "brookside"
+   ],
+   "upper_refs": [
+    "brookside"
+   ],
+   "conversion": "×1 → mEq/L",
+   "note": ""
+  },
+  {
+   "test": "Calcium, total",
+   "wikipedia_row": "Total calcium",
+   "source_value": "2.2–2.5 mmol/L",
+   "lower_refs": [
+    "uppsala"
+   ],
+   "upper_refs": [
+    "uppsala"
+   ],
+   "conversion": "×4.008 → mg/dL",
+   "note": ""
+  },
+  {
+   "test": "Calcium, ionized",
+   "wikipedia_row": "Ionized calcium",
+   "source_value": "1.10–1.30 mmol/L",
+   "lower_refs": [
+    "uppsala"
+   ],
+   "upper_refs": [
+    "uppsala"
+   ],
+   "conversion": "×4.008 → mg/dL",
+   "note": ""
+  },
+  {
+   "test": "Magnesium",
+   "wikipedia_row": "Magnesium",
+   "source_value": "0.7–0.95 mmol/L",
+   "lower_refs": [
+    "uppsala"
+   ],
+   "upper_refs": [
+    "uppsala"
+   ],
+   "conversion": "×2.431 → mg/dL",
+   "note": ""
+  },
+  {
+   "test": "Urea",
+   "wikipedia_row": "Urea",
+   "source_value": "3.0–7.0 mmol/L",
+   "lower_refs": [
+    "gardner"
+   ],
+   "upper_refs": [
+    "gardner"
+   ],
+   "conversion": "×2.801 → mg/dL (as BUN)",
+   "note": ""
+  },
+  {
+   "test": "Creatinine",
+   "wikipedia_row": "Creatinine",
+   "source_value": "60–90 μmol/L",
+   "lower_refs": [
+    "uppsala"
+   ],
+   "upper_refs": [
+    "uppsala"
+   ],
+   "conversion": "×0.0113097 → mg/dL",
+   "note": ""
+  },
+  {
+   "test": "Osmolality",
+   "wikipedia_row": "Osmolality",
+   "source_value": "280–296 mOsm/kg",
+   "lower_refs": [
+    "bloodbook"
+   ],
+   "upper_refs": [
+    "bloodbook"
+   ],
+   "conversion": null,
+   "note": ""
+  },
+  {
+   "test": "Glucose, plasma (fasting)",
+   "wikipedia_row": "Plasma glucose (fasting)",
+   "source_value": "4.0–6.0 mmol/L",
+   "lower_refs": [
+    "uppsala"
+   ],
+   "upper_refs": [
+    "uppsala"
+   ],
+   "conversion": "×18.016 → mg/dL",
+   "note": ""
+  },
+  {
+   "test": "Lactate (venous)",
+   "wikipedia_row": "Lactate (Venous)",
+   "source_value": "4.5–19.8 mg/dL",
+   "lower_refs": [
+    "bloodbook"
+   ],
+   "upper_refs": [
+    "bloodbook"
+   ],
+   "conversion": "×0.111012 → mmol/L",
+   "note": "SI computed from mg/dL"
+  },
+  {
+   "test": "Ammonia",
+   "wikipedia_row": "Ammonia",
+   "source_value": "10–35 μmol/L",
+   "lower_refs": [
+    "mitchell"
+   ],
+   "upper_refs": [
+    "mitchell"
+   ],
+   "conversion": "×1.703 → μg/dL",
+   "note": ""
+  },
+  {
+   "test": "ALT",
+   "wikipedia_row": "Alanine transaminase",
+   "source_value": "7–56 U/L",
+   "lower_refs": [
+    "southwest"
+   ],
+   "upper_refs": [
+    "southwest"
+   ],
+   "conversion": null,
+   "note": ""
+  },
+  {
+   "test": "AST",
+   "wikipedia_row": "Aspartate transaminase",
+   "source_value": "0.25–0.60 μkat/L",
+   "lower_refs": [
+    "uppsala"
+   ],
+   "upper_refs": [
+    "uppsala"
+   ],
+   "conversion": "×60 → U/L",
+   "note": ""
+  },
+  {
+   "test": "Alkaline phosphatase",
+   "wikipedia_row": "Alkaline phosphatase",
+   "source_value": "0.6–1.8 μkat/L",
+   "lower_refs": [
+    "uppsala"
+   ],
+   "upper_refs": [
+    "uppsala"
+   ],
+   "conversion": "×60 → U/L",
+   "note": ""
+  },
+  {
+   "test": "GGT",
+   "wikipedia_row": "Gamma glutamyl transferase",
+   "source_value": "8–40 U/L",
+   "lower_refs": [
+    "southwest"
+   ],
+   "upper_refs": [
+    "Nohring"
+   ],
+   "conversion": null,
+   "note": ""
+  },
+  {
+   "test": "Protein, total",
+   "wikipedia_row": "Serum total protein",
+   "source_value": "63–84 g/L",
+   "lower_refs": [
+    "southwest"
+   ],
+   "upper_refs": [
+    "bloodbook"
+   ],
+   "conversion": "×0.1 → g/dL",
+   "note": ""
+  },
+  {
+   "test": "Amylase",
+   "wikipedia_row": "Amylase",
+   "source_value": "30–110 U/L",
+   "lower_refs": [
+    "southwest"
+   ],
+   "upper_refs": [
+    "southwest"
+   ],
+   "conversion": null,
+   "note": ""
+  },
+  {
+   "test": "Lipase",
+   "wikipedia_row": "Lipase",
+   "source_value": "10–150 U/L",
+   "lower_refs": [
+    "bloodbook"
+   ],
+   "upper_refs": [
+    "bloodbook"
+   ],
+   "conversion": null,
+   "note": ""
+  },
+  {
+   "test": "Creatine kinase",
+   "wikipedia_row": "Creatine kinase",
+   "source_value": "38–174 U/L",
+   "lower_refs": [
+    "southwest"
+   ],
+   "upper_refs": [
+    "bloodbook"
+   ],
+   "conversion": null,
+   "note": ""
+  },
+  {
+   "test": "Iron (male)",
+   "wikipedia_row": "Total serum iron (TSI) – male",
+   "source_value": "65–176 μg/dL",
+   "lower_refs": [
+    "uimc"
+   ],
+   "upper_refs": [
+    "uimc"
+   ],
+   "conversion": "×0.1791 → μmol/L",
+   "note": "SI computed from μg/dL"
+  },
+  {
+   "test": "Iron (female)",
+   "wikipedia_row": "Total serum iron (TSI) – female",
+   "source_value": "50–170 μg/dL",
+   "lower_refs": [
+    "uimc"
+   ],
+   "upper_refs": [
+    "southwest",
+    "uimc"
+   ],
+   "conversion": "×0.1791 → μmol/L",
+   "note": "SI computed from μg/dL"
+  },
+  {
+   "test": "TIBC",
+   "wikipedia_row": "Total iron-binding capacity",
+   "source_value": "240–450 μg/dL",
+   "lower_refs": [
+    "uimc"
+   ],
+   "upper_refs": [
+    "uimc"
+   ],
+   "conversion": "×0.1791 → μmol/L",
+   "note": "SI computed from μg/dL"
+  },
+  {
+   "test": "Transferrin",
+   "wikipedia_row": "Transferrin",
+   "source_value": "204–360 mg/dL",
+   "lower_refs": [
+    "southwest"
+   ],
+   "upper_refs": [
+    "southwest"
+   ],
+   "conversion": "×0.01 → g/L",
+   "note": "SI computed from mg/dL"
+  },
+  {
+   "test": "Transferrin saturation",
+   "wikipedia_row": "Transferrin saturation",
+   "source_value": "20–50 %",
+   "lower_refs": [
+    "uimc"
+   ],
+   "upper_refs": [
+    "uimc"
+   ],
+   "conversion": null,
+   "note": ""
+  },
+  {
+   "test": "Ferritin (male / postmenopausal)",
+   "wikipedia_row": "Ferritin – Males and postmenopausal",
+   "source_value": "12–300 μg/L",
+   "lower_refs": [
+    "medline"
+   ],
+   "upper_refs": [
+    "medline",
+    "medscape-ferritin"
+   ],
+   "conversion": "×1 → ng/mL",
+   "note": ""
+  },
+  {
+   "test": "Ferritin (premenopausal)",
+   "wikipedia_row": "Ferritin – premenopausal",
+   "source_value": "12–150 μg/L",
+   "lower_refs": [
+    "medline"
+   ],
+   "upper_refs": [
+    "medline"
+   ],
+   "conversion": "×1 → ng/mL",
+   "note": ""
+  },
+  {
+   "test": "TSH",
+   "wikipedia_row": "Thyroid stimulating hormone",
+   "source_value": "0.4–4.0 mU/L",
+   "lower_refs": [
+    "southwest"
+   ],
+   "upper_refs": [
+    "uppsala"
+   ],
+   "conversion": "×1 → μU/mL",
+   "note": ""
+  },
+  {
+   "test": "Free T4",
+   "wikipedia_row": "Free thyroxine",
+   "source_value": "10–23 pmol/L",
+   "lower_refs": [
+    "manager"
+   ],
+   "upper_refs": [
+    "Watt"
+   ],
+   "conversion": "×0.0777001 → ng/dL",
+   "note": ""
+  },
+  {
+   "test": "Cortisol (morning)",
+   "wikipedia_row": "Cortisol",
+   "source_value": "140–700 nmol/L",
+   "lower_refs": [
+    "goodhope"
+   ],
+   "upper_refs": [
+    "goodhope"
+   ],
+   "conversion": "×0.036245 → μg/dL",
+   "note": ""
+  },
+  {
+   "test": "Hemoglobin (male)",
+   "wikipedia_row": "Hemoglobin (Hb)",
+   "source_value": "132–162 g/L",
+   "lower_refs": [
+    "southwest"
+   ],
+   "upper_refs": [
+    "southwest"
+   ],
+   "conversion": "×0.1 → g/dL",
+   "note": ""
+  },
+  {
+   "test": "Hematocrit (male)",
+   "wikipedia_row": "Hematocrit (Hct)",
+   "source_value": "0.39–0.50 L/L",
+   "lower_refs": [
+    "uppsala"
+   ],
+   "upper_refs": [
+    "uppsala"
+   ],
+   "conversion": "×100 → %",
+   "note": ""
+  },
+  {
+   "test": "MCV",
+   "wikipedia_row": "Mean corpuscular volume",
+   "source_value": "82–102 fL",
+   "lower_refs": [
+    "southwest"
+   ],
+   "upper_refs": [
+    "southwest"
+   ],
+   "conversion": "×1 → μm³",
+   "note": ""
+  },
+  {
+   "test": "MCH",
+   "wikipedia_row": "Mean cell hemoglobin (MCH)",
+   "source_value": "27–33 pg",
+   "lower_refs": [
+    "uppsala",
+    "bloodbook"
+   ],
+   "upper_refs": [
+    "uppsala"
+   ],
+   "conversion": "×1 → pg/cell",
+   "note": ""
+  },
+  {
+   "test": "RDW",
+   "wikipedia_row": "Red blood cell distribution width",
+   "source_value": "11.5–14.5 %",
+   "lower_refs": [
+    "southwest"
+   ],
+   "upper_refs": [
+    "southwest"
+   ],
+   "conversion": null,
+   "note": ""
+  },
+  {
+   "test": "Red blood cells (male)",
+   "wikipedia_row": "Erythrocytes/Red blood cells",
+   "source_value": "4.3–5.7 ×10¹²/L",
+   "lower_refs": [
+    "uppsala",
+    "southwest"
+   ],
+   "upper_refs": [
+    "uppsala"
+   ],
+   "conversion": "×1 → million/mm³",
+   "note": ""
+  },
+  {
+   "test": "White blood cells",
+   "wikipedia_row": "White Blood Cell Count",
+   "source_value": "3.5–10.0 ×10⁹/L",
+   "lower_refs": [
+    "uppsala"
+   ],
+   "upper_refs": [
+    "lymphomation"
+   ],
+   "conversion": "×1000 → /mm³",
+   "note": ""
+  },
+  {
+   "test": "Platelets",
+   "wikipedia_row": "Thrombocyte/Platelet count",
+   "source_value": "150–450 ×10⁹/L",
+   "lower_refs": [
+    "uppsala"
+   ],
+   "upper_refs": [
+    "southwest"
+   ],
+   "conversion": "×1000 → /mm³",
+   "note": ""
+  },
+  {
+   "test": "Reticulocytes (absolute)",
+   "wikipedia_row": "Reticulocytes",
+   "source_value": "26–130 ×10⁹/L",
+   "lower_refs": [
+    "uppsala"
+   ],
+   "upper_refs": [
+    "uppsala"
+   ],
+   "conversion": "×1000 → /mm³",
+   "note": ""
+  },
+  {
+   "test": "Mean platelet volume",
+   "wikipedia_row": "Mean platelet volume",
+   "source_value": "7.4–10.4 fL",
+   "lower_refs": [
+    "labcareplus"
+   ],
+   "upper_refs": [
+    "labcareplus"
+   ],
+   "conversion": null,
+   "note": ""
+  },
+  {
+   "test": "Prothrombin time",
+   "wikipedia_row": "Prothrombin time",
+   "source_value": "11–13.5 s",
+   "lower_refs": [
+    "medline003652"
+   ],
+   "upper_refs": [
+    "medline003652"
+   ],
+   "conversion": null,
+   "note": ""
+  },
+  {
+   "test": "aPTT",
+   "wikipedia_row": "Activated partial thromboplastin time",
+   "source_value": "30–45 s",
+   "lower_refs": [
+    "uppsala",
+    "merck"
+   ],
+   "upper_refs": [
+    "merck"
+   ],
+   "conversion": null,
+   "note": ""
+  },
+  {
+   "test": "Fibrinogen",
+   "wikipedia_row": "Fibrinogen",
+   "source_value": "2.0–4.2 g/L",
+   "lower_refs": [
+    "uppsala"
+   ],
+   "upper_refs": [
+    "southwest"
+   ],
+   "conversion": "×100 → mg/dL",
+   "note": ""
+  },
+  {
+   "test": "pH",
+   "wikipedia_row": "pH",
+   "source_value": "7.34–7.44",
+   "lower_refs": [
+    "southwest"
+   ],
+   "upper_refs": [
+    "southwest"
+   ],
+   "conversion": null,
+   "note": ""
+  },
+  {
+   "test": "PaO₂",
+   "wikipedia_row": "Oxygen partial pressure",
+   "source_value": "75–100 mmHg",
+   "lower_refs": [
+    "southwest"
+   ],
+   "upper_refs": [
+    "southwest"
+   ],
+   "conversion": "×0.133322 → kPa",
+   "note": "SI computed from mmHg"
+  },
+  {
+   "test": "PaCO₂",
+   "wikipedia_row": "Carbon dioxide partial pressure",
+   "source_value": "35–45 mmHg",
+   "lower_refs": [
+    "southwest"
+   ],
+   "upper_refs": [
+    "southwest"
+   ],
+   "conversion": "×0.133322 → kPa",
+   "note": "SI computed from mmHg"
+  },
+  {
+   "test": "O₂ saturation",
+   "wikipedia_row": "Oxygen saturation",
+   "source_value": "95–100 %",
+   "lower_refs": [
+    "merck"
+   ],
+   "upper_refs": [
+    "merck",
+    "bloodbook"
+   ],
+   "conversion": null,
+   "note": ""
+  }
+ ],
+ "excluded": []
+}

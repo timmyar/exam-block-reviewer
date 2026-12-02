@@ -1,0 +1,4 @@
+category,test,conventional,si,indent
+# One row per test. "category" becomes a tab in the Labs panel. "indent" (0 or 1) indents a sub-row.
+# Lines starting with # are ignored. Fill in values from a source you are allowed to use; none are bundled.
+Example category,Example test,0.0-0.0 unit,0.0-0.0 unit,0

@@ -1,0 +1,216 @@
+{
+ "checks": [
+  {
+   "name": "overlay proof A: all 14 database tables byte-identical after using every exam tool (no rating)",
+   "ok": true,
+   "detail": "changed=[]"
+  },
+  {
+   "name": "overlay proof A: no review logged without a rating",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "overlay proof B: Anki generated identical card HTML with mode off vs on (10/10 real cards, question + answer)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "overlay proof B: rendered card DOM identical off vs on (10/10; IO mask coordinates may differ only by one uniform scale)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "overlay proof B: exactly one #qa (Anki's own card element) and it sits inside the exam canvas",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "overlay proof: table 'notes' unchanged after the whole run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "overlay proof: table 'notetypes' unchanged after the whole run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "overlay proof: table 'templates' unchanged after the whole run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "overlay proof: table 'fields' unchanged after the whole run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "overlay proof: table 'deck_config' unchanged after the whole run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "overlay proof: table 'tags' unchanged after the whole run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "overlay proof: table 'graves' unchanged after the whole run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "overlay proof: after native ratings, only the tables a native rating changes (cards, revlog, deck counters, collection mod-time; see rating_control)",
+   "ok": true,
+   "detail": "changed=['cards', 'col', 'decks', 'revlog']"
+  }
+ ],
+ "timing": {},
+ "errors": [],
+ "shots": [],
+ "events": [
+  "studying deck: Synthetic Demo; first card nid=1796052305469"
+ ],
+ "proof": {
+  "tables_checked": {
+   "cards": 141,
+   "col": 1,
+   "config": 22,
+   "deck_config": 1,
+   "decks": 2,
+   "fields": 19,
+   "graves": 0,
+   "notes": 139,
+   "notetypes": 7,
+   "revlog": 0,
+   "sqlite_stat1": 3,
+   "sqlite_stat4": 8,
+   "tags": 0,
+   "templates": 9
+  },
+  "tables_changed_without_grading": [],
+  "cards": [
+   {
+    "cid": 1796052305469,
+    "type": "text",
+    "q_len": 804,
+    "a_len": 776,
+    "same_anki_html": true,
+    "same_rendered_dom": true,
+    "io_geometry_scale": [],
+    "io_geometry_uniform": true,
+    "single_qa": true,
+    "qa_inside_exam_canvas": true
+   },
+   {
+    "cid": 1796052305470,
+    "type": "text",
+    "q_len": 525,
+    "a_len": 555,
+    "same_anki_html": true,
+    "same_rendered_dom": true,
+    "io_geometry_scale": [],
+    "io_geometry_uniform": true,
+    "single_qa": true,
+    "qa_inside_exam_canvas": true
+   },
+   {
+    "cid": 1796052305471,
+    "type": "text",
+    "q_len": 508,
+    "a_len": 534,
+    "same_anki_html": true,
+    "same_rendered_dom": true,
+    "io_geometry_scale": [],
+    "io_geometry_uniform": true,
+    "single_qa": true,
+    "qa_inside_exam_canvas": true
+   },
+   {
+    "cid": 1796052305472,
+    "type": "text",
+    "q_len": 504,
+    "a_len": 782,
+    "same_anki_html": true,
+    "same_rendered_dom": true,
+    "io_geometry_scale": [],
+    "io_geometry_uniform": true,
+    "single_qa": true,
+    "qa_inside_exam_canvas": true
+   },
+   {
+    "cid": 1796052305473,
+    "type": "text",
+    "q_len": 506,
+    "a_len": 478,
+    "same_anki_html": true,
+    "same_rendered_dom": true,
+    "io_geometry_scale": [],
+    "io_geometry_uniform": true,
+    "single_qa": true,
+    "qa_inside_exam_canvas": true
+   },
+   {
+    "cid": 1796052305474,
+    "type": "text",
+    "q_len": 506,
+    "a_len": 532,
+    "same_anki_html": true,
+    "same_rendered_dom": true,
+    "io_geometry_scale": [],
+    "io_geometry_uniform": true,
+    "single_qa": true,
+    "qa_inside_exam_canvas": true
+   },
+   {
+    "cid": 1796052305475,
+    "type": "text",
+    "q_len": 539,
+    "a_len": 778,
+    "same_anki_html": true,
+    "same_rendered_dom": true,
+    "io_geometry_scale": [],
+    "io_geometry_uniform": true,
+    "single_qa": true,
+    "qa_inside_exam_canvas": true
+   },
+   {
+    "cid": 1796052305476,
+    "type": "text",
+    "q_len": 522,
+    "a_len": 494,
+    "same_anki_html": true,
+    "same_rendered_dom": true,
+    "io_geometry_scale": [],
+    "io_geometry_uniform": true,
+    "single_qa": true,
+    "qa_inside_exam_canvas": true
+   },
+   {
+    "cid": 1796052305477,
+    "type": "text",
+    "q_len": 526,
+    "a_len": 498,
+    "same_anki_html": true,
+    "same_rendered_dom": true,
+    "io_geometry_scale": [],
+    "io_geometry_uniform": true,
+    "single_qa": true,
+    "qa_inside_exam_canvas": true
+   },
+   {
+    "cid": 1796052305478,
+    "type": "text",
+    "q_len": 497,
+    "a_len": 791,
+    "same_anki_html": true,
+    "same_rendered_dom": true,
+    "io_geometry_scale": [],
+    "io_geometry_uniform": true,
+    "single_qa": true,
+    "qa_inside_exam_canvas": true
+   }
+  ]
+ }
+}
