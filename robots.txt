@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://timmyar.github.io/exam-block-reviewer/sitemap.xml

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exam Block Reviewer — free Anki exam mode add-on: exam-style blocks & study analytics</title>
+<meta name="description" content="Free, open-source Anki add-on that adds an exam mode: review your existing cards (any deck, e.g. for USMLE Step 1/Step 2 CK) in timed, exam-style blocks, use a focus mode, and see tag-based study analytics. Never changes your cards or scheduling.">
+<link rel="canonical" href="https://timmyar.github.io/exam-block-reviewer/"><meta property="og:url" content="https://timmyar.github.io/exam-block-reviewer/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Exam Block Reviewer","applicationCategory":"EducationalApplication","operatingSystem":"Anki 26.09.4 desktop (Windows, macOS, Linux)","softwareVersion":"1.1.0","license":"https://www.gnu.org/licenses/agpl-3.0.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://ankiweb.net/shared/info/1892738469","codeRepository":"https://github.com/timmyar/exam-block-reviewer","author":{"@type":"Person","name":"Timothy Reiad"}}</script>
+<meta property="og:title" content="Exam Block Reviewer — free exam-style reviewing for Anki"><meta property="og:description" content="Exam-style blocks, focus mode and study analytics for the Anki decks you already use. Free and open source.">
+<meta property="og:image" content="https://timmyar.github.io/exam-block-reviewer/img/social_preview.png"><link rel="icon" href="img/icon.svg">
+<style>
+:root{--navy:#123844;--teal:#1d4a5a;--y:#ffd166;--ink:#1b2328;--muted:#5d6a72}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif;color:var(--ink);line-height:1.55}
+a{color:#1d6b86}header{background:linear-gradient(145deg,#0f2f3a,#1f5163);color:#fff;padding:28px 6vw 70px}
+nav{display:flex;align-items:center;gap:12px;font-weight:700}nav img{width:40px}nav .sp{flex:1}nav a{color:#dcecf1;text-decoration:none;font-weight:600;margin-left:18px}
+.hero{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center;margin-top:48px}
+h1{font-size:clamp(34px,4.6vw,58px);line-height:1.05;margin:.2em 0 .35em;letter-spacing:-.02em}.lead{font-size:20px;color:#d3e6ec;max-width:34em}
+.btn{display:inline-block;padding:14px 24px;border-radius:12px;font-weight:800;text-decoration:none;margin:18px 10px 0 0}
+.btn.p{background:var(--y);color:#14313b}.btn.s{border:2px solid #9fc4cf;color:#fff}.btn.c{background:#ffdd00;color:#111}
+.shot{width:100%;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.35);display:block}
+.kick{display:inline-block;background:var(--y);color:#14313b;font-weight:800;border-radius:999px;padding:6px 14px;font-size:14px}
+section{padding:64px 6vw}section:nth-child(even){background:#f4f8f9}h2{font-size:34px;margin:0 0 .4em;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}.card{background:#fff;border:1px solid #e3ecef;border-radius:14px;padding:22px}
+.card h3{margin:.2em 0 .3em;color:var(--teal)}.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+ol.steps li{margin:.5em 0;font-size:18px}.fine{color:var(--muted);font-size:14px}details{background:#fff;border:1px solid #e3ecef;border-radius:12px;padding:14px 18px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}video{width:100%;border-radius:14px}
+footer{background:#0f2f3a;color:#cfe3ea;padding:36px 6vw;font-size:15px}footer a{color:#fff}
+@media(max-width:860px){.hero,.two{grid-template-columns:1fr}}
+</style></head><body>
+<header><nav><img src="img/icon.svg" alt=""><span>Exam Block Reviewer</span><span class="sp"></span><a href="#features">Features</a><a href="#who">Who it's for</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="https://github.com/timmyar/exam-block-reviewer">GitHub</a></nav>
+<div class="hero"><div><span class="kick">FREE &amp; OPEN SOURCE</span><h1>Study your Anki cards in exam-style blocks</h1>
+<p class="lead">Focused blocks, a calm layout and analytics that show which topics you keep missing. Your cards, scheduling and FSRS are never changed.</p>
+<a class="btn p" href="https://ankiweb.net/shared/info/1892738469">Get it on AnkiWeb</a><a class="btn s" href="https://github.com/timmyar/exam-block-reviewer">Source on GitHub</a>
+<p class="fine" style="color:#a9c8d2">Anki 26.09.4 (desktop) · no account · no ads · no tracking</p></div>
+<img class="shot" src="img/m03_standard_answer.jpg" alt="Exam Block Reviewer showing a card with the block sidebar and Anki's rating buttons"></div></header>
+
+<section><div class="two"><div><h2>See it in 60 seconds</h2><p>Real screens with original sample cards. No sound needed.</p></div>
+<video src="video/overview_60s.mp4" controls preload="metadata" poster="img/m3x_dash_topic_detail.jpg"></video></div></section>
+
+<section id="who"><h2>Who it's for</h2><div class="grid"><div class="card"><h3>Exam-style Anki review</h3><p>An Anki exam mode for anyone preparing for a high-stakes test: timed blocks, a question sidebar, flag-for-review, a calculator and lab values, so daily reviews feel like the real thing.</p></div><div class="card"><h3>USMLE Step 1 &amp; Step 2 CK students</h3><p>Use it with the deck you already study, such as AnKing or your own cards. Tag-based analytics show which systems and topics you miss most.</p></div><div class="card"><h3>Focus without clutter</h3><p>Hide counts, timers and intervals with one click when numbers make you anxious. Anki still schedules every card exactly as before.</p></div></div><p class="fine">Exam Block Reviewer is an independent, free project. It is not affiliated with or endorsed by NBME, FSMB, USMLE, AnKing, AnkiHub, AMBOSS or Ankitects. Deck names are used only to describe compatibility.</p></section>
+<section id="features"><h2>Simple on the surface. Powerful underneath.</h2><div class="grid">
+<div class="card"><h3>Exam-style blocks</h3>A sidebar of the cards in this block coloured by your rating, "Block 2 of 7", optional countdown, pause and a read-only look back.</div>
+<div class="card"><h3>Three study modes</h3><b>Standard</b>, <b>Exam</b> (countdown, plain sidebar) and <b>Focus</b> (just the card). Modes change presentation only.</div>
+<div class="card"><h3>Tag analytics</h3>Pick any of your own tags and see Again / Hard / Good / Easy for everything beneath it. Drill down to cards.</div>
+<div class="card"><h3>Weak topics</h3>A plain-language list of the topics and cards that need attention, and why.</div>
+<div class="card"><h3>Mistake Review</h3>Revisit missed, flagged or bookmarked cards read-only. Revealing answers never records a review.</div>
+<div class="card"><h3>Study tools</h3>Flags, bookmarks, highlight &amp; strikeout, notes, calculator, lab values, image zoom, light &amp; dark themes.</div>
+</div></section>
+
+<section><div class="two"><img class="shot" src="img/m3x_dash_topic_detail.jpg" alt="Topic analytics by tag"><div><h2>Know what to review next</h2><p>Analytics are built from Anki's own review log, so your history from before installing counts too. Filter by range, deck, flag colour and marked status. Ratings are your own button presses, not exam scores: the add-on shows patterns, never predictions.</p></div></div></section>
+
+<section><div class="two"><div><h2>Your collection stays yours</h2><ul><li>Never creates, edits or deletes notes, cards, tags, scheduling, review history, FSRS parameters or media.</li><li>Anki itself shows, reveals and grades every card.</li><li>Off in one click: "Use normal Anki reviewer" on the deck screen.</li><li>No telemetry, accounts or network requests. Open source (AGPL-3.0).</li></ul></div><img class="shot" src="img/m13_focus_mode.jpg" alt="Focus mode"></div></section>
+
+<section id="install"><h2>Install in under a minute</h2><ol class="steps"><li>Check Anki is <b>26.09.4</b> (Help → About). Optional: File → Create Backup.</li><li>Tools → Add-ons → <b>Get Add-ons…</b> → paste <b>1892738469</b> → OK → restart Anki.</li><li>Open a deck → <b>Turn on Exam Block mode</b>.</li></ol>
+<p class="fine">Or download the <code>.ankiaddon</code> from <a href="https://github.com/timmyar/exam-block-reviewer/releases">GitHub Releases</a> and double-click it. Compatibility: Anki 26.09.4 desktop only for now. Windows, macOS and Linux test results are published with each release. AnkiMobile and AnkiDroid don't run add-ons.</p></section>
+
+<section id="faq"><h2>FAQ</h2>
+<details><summary>Is it really free?</summary>Yes. Every feature, for everyone, with no ads, accounts or paywalls. It's open source.</details>
+<details><summary>Will it change my cards or scheduling?</summary>No. It only changes what you see. Anki records every answer exactly as it normally would.</details>
+<details><summary>Does it work with my decks?</summary>Yes, any deck: it shows whatever Anki renders. It's an independent project and isn't affiliated with any deck author.</details>
+<details><summary>Does it work on my phone?</summary>No. Add-ons only run in Anki for desktop. Your phone keeps syncing normally.</details>
+<details><summary>Does it collect data?</summary>No telemetry, accounts or network calls. Its own data stays on your computer.</details>
+<details><summary>Where do I get help?</summary>Email <a href="mailto:examblockreview@gmail.com">examblockreview@gmail.com</a> or open a <a href="https://github.com/timmyar/exam-block-reviewer/issues">GitHub issue</a>. Please never send card content.</details>
+</section>
+
+<section style="text-align:center"><h2>Free forever. Support is optional.</h2><p>Exam Block Reviewer is completely free and open source. If it helps you study, you can optionally support its continued development.</p><a class="btn c" href="https://www.buymeacoffee.com/examblockreviewer">☕ Buy Me a Coffee</a></section>
+
+<footer><b>Exam Block Reviewer</b> · <a href="https://github.com/timmyar/exam-block-reviewer">GitHub</a> · <a href="mailto:examblockreview@gmail.com">examblockreview@gmail.com</a> · <a href="https://www.buymeacoffee.com/examblockreviewer">Support</a><br>
+Created by Timothy Reiad. Licensed AGPL-3.0-or-later. Not affiliated with or endorsed by NBME, FSMB, USMLE, AnKing, AnkiHub, AMBOSS, Ankitects or any question bank or resource company. This page uses no cookies or analytics.</footer>
+</body></html>
