@@ -2,10 +2,11 @@
 
 | Environment | Status | Evidence |
 |---|---|---|
-| Anki 26.09.4 (point version 260904), macOS | **Supported** | Automated headless suites (`full`, `v11`, `overlay_proof`) and on-screen acceptance tests |
-| Anki 26.09.4, Windows | **Supported (automated tests)** | GitHub Actions `windows-latest`: all headless suites pass. Anki draws no card flags on CI runners, so the 8 flag-display checks are verified on macOS only. Not yet tested on screen by the developer |
-| Anki 26.09.4, Linux | **Supported (automated tests)** | GitHub Actions `ubuntu-24.04`: all suites pass except one layout check: with every progress indicator on, the counts can overlap Previous/Next in a ~700 px-wide window ([#1](https://github.com/timmyar/exam-block-reviewer/issues/1), fix planned for 1.1.1). Not yet tested on screen by the developer |
-| Other Anki versions | **Not supported yet** | `manifest.json` restricts installs to 260904. The add-on uses reviewer internals that change between releases, so broader support will be added only once tested |
+| Anki 26.09.5 (point version 260905), macOS | **Supported** | 1.1.1: all headless suites pass with the official 26.09.5 app and with the official PyPI wheels (Anki 26.09.5 only changed how JavaScript alert/confirm dialogs are shown) |
+| Anki 26.09.4 (point version 260904), macOS | **Supported** | Automated headless suites (`full`, `v11`, `overlay_proof`) and on-screen acceptance tests (1.1.0) |
+| Anki 26.09.4 / 26.09.5, Windows | **Supported (automated tests)** | GitHub Actions `windows-latest`: all headless suites pass. Anki draws no card flags on CI runners, so the 8 flag-display checks (and the scroll-key checks) are verified on macOS only. Not yet tested on screen by the developer |
+| Anki 26.09.4 / 26.09.5, Linux | **Supported (automated tests)** | GitHub Actions `ubuntu-24.04`: all suites pass except one layout check: with every progress indicator on, the counts can overlap Previous/Next in a ~700 px-wide window ([#1](https://github.com/timmyar/exam-block-reviewer/issues/1), fix planned for 1.1.1). Not yet tested on screen by the developer |
+| Other Anki versions | **Not supported yet** | `manifest.json` restricts installs to 260904–260905. The add-on uses reviewer internals that change between releases, so broader support will be added only once tested |
 | Retina / HiDPI, full screen, window resizing | Verified on macOS | On-screen acceptance A9 |
 | Screen readers | Partially verified | Controls carry ARIA roles and labels; not yet tested with VoiceOver or NVDA |
 

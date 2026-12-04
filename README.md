@@ -8,7 +8,7 @@
 
 Works with any deck, including AnKing and your own cards. Exam Block Reviewer shows your **existing** Anki cards inside a focused exam-style block layout. It adds study analytics built from your own Anki review history, so you can see exactly which topics need work. Anki still does everything that matters: it renders your cards, reveals answers and grades with its own Again / Hard / Good / Easy, your shortcuts, FSRS/SM-2 scheduling and undo.
 
-> **Version 1.1.0.** Not affiliated with or endorsed by any exam board, question bank, deck author or resource company (including NBME, FSMB, UWorld, AMBOSS, AnKing, AnkiHub or Ankitects).
+> **Version 1.1.1.** Not affiliated with or endorsed by any exam board, question bank, deck author or resource company (including NBME, FSMB, UWorld, AMBOSS, AnKing, AnkiHub or Ankitects).
 
 ![Demo: exam-style block, focus mode and tag analytics (original sample cards)](assets/demo.gif)
 
@@ -93,7 +93,7 @@ No setup is required. An optional welcome tour appears the first time you open S
 
 ## Compatibility
 
-See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). In short: Anki **26.09.4** only; the package refuses to install on other versions. 1.1.0 was tested on screen on macOS and passes the automated suites on Windows, macOS and Linux (one known Linux layout issue in very narrow windows, [#1](https://github.com/timmyar/exam-block-reviewer/issues/1)).
+See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). In short: Anki **26.09.4 and 26.09.5** (desktop); the package refuses to install on other versions until they are tested. 1.1.1 passes the automated suites on Anki 26.09.5 (macOS, plus Windows and Linux in CI); 1.1.0 was tested on screen on macOS. One known Linux layout issue in very narrow windows ([#1](https://github.com/timmyar/exam-block-reviewer/issues/1)).
 
 ## Free, open source, and optional support
 
@@ -132,7 +132,7 @@ Please include your Anki version, operating system and what you were doing. Neve
 
 ```bash
 python3 tools/build.py --verify             # allowlisted, deterministic .ankiaddon (+ reproducibility check)
-python tests/ci_run.py full v11 overlay_proof # headless suites on any OS (needs aqt[qt]==26.9.4)
+python tests/ci_run.py full v11 overlay_proof # headless suites on any OS (needs aqt[qt]==26.9.5)
 python tests/manual_test_env.py              # isolated on-screen Anki with the built package
 ```
 

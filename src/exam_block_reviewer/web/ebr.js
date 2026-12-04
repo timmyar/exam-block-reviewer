@@ -616,6 +616,23 @@
       const f = name ? acts[name] : null;
       if (f) { e.preventDefault(); e.stopPropagation(); f(); }
     }
+    // Keyboards and page-turner remotes send these keys. The page itself is locked (overflow: hidden),
+    // so with nothing focused they scrolled nothing; route them to the card area instead.
+    const scrollKey = { ArrowDown: 1, ArrowUp: 1, PageDown: 1, PageUp: 1, Home: 1, End: 1 }[e.key];
+    if (scrollKey && !typing && !modalOpen && !e.altKey && !e.ctrlKey && !e.metaKey && !e.defaultPrevented &&
+        (!t || t === document.body || t === document.documentElement)) {
+      e.preventDefault();
+      scrollCard(e.key);
+    }
+  }
+
+  function scrollCard(k) {
+    const s = $("#ebr-scroll");
+    if (!s) return;
+    const page = Math.max(40, s.clientHeight - 40);
+    if (k === "Home") s.scrollTop = 0;
+    else if (k === "End") s.scrollTop = s.scrollHeight;
+    else s.scrollTop += { ArrowDown: 40, ArrowUp: -40, PageDown: page, PageUp: -page }[k];
   }
 
   // ------------------------------------------------------------------ navigation

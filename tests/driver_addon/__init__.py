@@ -2707,3 +2707,72 @@ def scenario_marketing():
 
 
 SCENARIOS_EXTRA["marketing"] = scenario_marketing
+
+
+def scenario_answerscroll():
+    """Answer reveal: Anki's scrollToAnswer() may scroll the card area, but must never scroll the page,
+    the fixed canvas or any other container (which would push the top bar/sidebar out of view)."""
+    m = ebr()
+    for _ in range(3):
+        yield 1500
+        dismiss_dialogs()
+    col = mw.col
+    rev0 = revcount()
+    m.set_enabled(True)
+    mw.moveToState("review")
+    yield 2500
+    resize_viewport()
+    yield 400
+    rows = col.db.all("select c.id, length(n.flds) from cards c join notes n on n.id = c.nid where c.queue >= 0 order by length(n.flds) desc limit 5")
+    PROBE = r"""(function(){var out={win:Math.round(window.scrollY), moved:[]};
+      document.querySelectorAll('*').forEach(function(e){if(e.id!=='ebr-scroll'&&(e.scrollTop>0||e.scrollLeft>0)) out.moved.push((e.id||e.tagName)+':'+e.scrollTop);});
+      var se=document.scrollingElement; out.doc=se?se.scrollTop:0;
+      var t=document.getElementById('ebr-top')||document.querySelector('#ebr-root > *'); out.top=t?Math.round(t.getBoundingClientRect().top):null;
+      var s=document.getElementById('ebr-scroll'); out.cardScroll=s?Math.round(s.scrollTop):null;
+      var a=document.getElementById('answer'); if(a&&s){var ar=a.getBoundingClientRect(), sr=s.getBoundingClientRect(); out.answerVisible=ar.top>=sr.top-2&&ar.top<=sr.bottom;}
+      return JSON.stringify(out);})()"""
+    for i, (cid, _ln) in enumerate(rows[:3]):
+        mw.reviewer.card = col.get_card(cid)
+        mw.reviewer._showQuestion()
+        yield 1500
+        mw.reviewer._showAnswer()
+        yield 2500
+        g = json.loads((yield ("js", PROBE)))
+        log(f"answerscroll {i}: {g}")
+        check(f"ANSWER SCROLL {i}: page itself never scrolls", g["win"] == 0 and g["doc"] == 0, g)
+        check(f"ANSWER SCROLL {i}: no container other than the card area scrolls", not g["moved"], g)
+        check(f"ANSWER SCROLL {i}: top bar stays in place", g["top"] in (0, None) or g["top"] >= 0, g)
+    # Long card: the answer starts far below the fold, so Anki's scrollToAnswer() really scrolls.
+    LONG = r"""(function(){var q='<div id=ebrlong>'+Array(80).join('<p>Long question line for the scroll probe.</p>')+'</div>';
+      _showQuestion(q, q+'<hr id=answer><p>ANSWER</p>'+Array(40).join('<p>back</p>'), document.body.className); return 1;})()"""
+    yield ("js", LONG)
+    yield 1500
+    yield ("js", r"""(function(){var q='<div id=ebrlong>'+Array(80).join('<p>Long question line for the scroll probe.</p>')+'</div>';
+      _showAnswer(q+'<hr id=answer><p>ANSWER</p>'+Array(40).join('<p>back</p>')); return 1;})()""")
+    yield 2500
+    g = json.loads((yield ("js", PROBE)))
+    log(f"answerscroll long: {g}")
+    check("ANSWER SCROLL long: card area scrolls to the answer", g["cardScroll"] > 0 and g["answerVisible"], g)
+    check("ANSWER SCROLL long: page and other containers stay put", g["win"] == 0 and g["doc"] == 0 and not g["moved"], g)
+    check("ANSWER SCROLL long: top bar stays in place", g["top"] in (0, None), g)
+    # Remote / keyboard scrolling after the reveal (page-turner remotes send these keys).
+    yield ("js", "window.__ebrKeys=0; document.addEventListener('keydown', function(){window.__ebrKeys++;}, true); 1")
+    for k, name in ((Qt.Key.Key_Down, "Down"), (Qt.Key.Key_PageDown, "PageDown"), (Qt.Key.Key_Up, "Up"), (Qt.Key.Key_PageUp, "PageUp")):
+        b = json.loads((yield ("js", PROBE)))
+        n0 = (yield ("js", "window.__ebrKeys"))
+        key(k)
+        yield 700
+        a = json.loads((yield ("js", PROBE)))
+        got = (yield ("js", "window.__ebrKeys")) != n0
+        log(f"answerscroll key {name}: {b['cardScroll']} -> {a['cardScroll']} delivered={got} {a}")
+        moved = a["cardScroll"] > b["cardScroll"] if name in ("Down", "PageDown") else a["cardScroll"] < b["cardScroll"]
+        if got:
+            check(f"ANSWER SCROLL key {name}: scrolls the card area after reveal", moved, (b["cardScroll"], a["cardScroll"]))
+        else:
+            skip(f"ANSWER SCROLL key {name}: scrolls the card area after reveal", "synthetic key events do not reach the web page in this environment")
+        check(f"ANSWER SCROLL key {name}: page and other containers stay put", a["win"] == 0 and a["doc"] == 0 and not a["moved"] and a["top"] in (0, None), a)
+    check("ANSWER SCROLL: no review recorded", revcount() == rev0, (revcount(), rev0))
+    finish()
+
+
+SCENARIOS_EXTRA["answerscroll"] = scenario_answerscroll

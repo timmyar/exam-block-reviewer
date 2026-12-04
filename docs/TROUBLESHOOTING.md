@@ -2,7 +2,7 @@
 
 | Problem | Fix |
 |---|---|
-| "Incompatible" / won't install | This beta supports **Anki 26.09.4** only (*Help → About*). Update Anki, or wait for a build that lists your version. |
+| "Incompatible" / won't install | Exam Block Reviewer 1.1.1 supports **Anki 26.09.4 and 26.09.5** (*Help → About*). If AnkiWeb says the add-on is "not available for your Anki version", check for an update of the add-on (*Tools → Add-ons → Check for Updates*) or of Anki, or wait for a build that lists your version. |
 | Nothing changes when studying | Turn on *Tools → Exam Block mode* (⌘⇧U; Ctrl+Shift+U on Windows; Ctrl+Alt+U on Linux), then start a review. |
 | Anki's top/bottom bars or another add-on's side panel disappeared | That's expected while the mode is on in the reviewer. They return when you leave the reviewer or turn the mode off. To keep other add-ons' panels visible, set `hide_side_panels` to `false` (*Tools → Add-ons → Exam Block Reviewer → Config*). |
 | Space or Enter doesn't reveal the answer | A toolbar control has keyboard focus (after F6/Tab). Press **Esc** or click the card, then Space. |

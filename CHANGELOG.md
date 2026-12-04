@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 (2026-12-04)
+- **Anki 26.09.5 support.** 1.1.0 was limited to Anki 26.09.4, so AnkiWeb refused to install it on Anki 26.09.5 ("Add-on not available for your Anki version"). The supported range is now 26.09.4–26.09.5. The 26.09.5 security fix (plain-text JavaScript dialogs) needs no add-on change and is not weakened.
+- **Scrolling with the keyboard or a page-turner remote:** ↓ ↑ Page Down, Page Up, Home and End now scroll the card (for example after revealing a long answer). Previously they did nothing unless you clicked the card first.
+- Scheduling, FSRS, ratings and the collection are untouched, as before.
+
 ## 1.1.0 (2026-12-02)
 First public release: free and open source. Includes everything below.
 

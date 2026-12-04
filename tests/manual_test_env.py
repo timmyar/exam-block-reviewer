@@ -4,7 +4,7 @@
 
 * Uses a fresh folder under your temp directory. It never touches your normal Anki profile or add-ons.
 * Runs alongside a normal Anki (separate single-instance key).
-* Run with an Python that has `aqt[qt]==26.9.4` installed (pip), or Anki's bundled Python on macOS:
+* Run with an Python that has `aqt[qt]==26.9.5` installed (pip), or Anki's bundled Python on macOS:
   /Applications/Anki.app/Contents/Frameworks/Python.framework/Versions/3.13/bin/python3.13
 """
 import glob, os, subprocess, sys, tempfile, zipfile

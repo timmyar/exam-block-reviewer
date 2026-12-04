@@ -9,7 +9,8 @@ the user's running Anki, and it only ever touches BASE_DIR.
 import os
 import sys
 
-sys.path.insert(0, "/Applications/Anki.app/Contents/Resources/app_packages")
+if sys.executable.startswith("/Applications/Anki.app/"):  # the app's bundled Python; CI/venvs use their own aqt
+    sys.path.insert(0, "/Applications/Anki.app/Contents/Resources/app_packages")
 base = sys.argv[1]
 profile = sys.argv[2] if len(sys.argv) > 2 else "Test"
 
