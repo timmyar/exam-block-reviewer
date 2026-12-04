@@ -23,7 +23,7 @@ from typing import Any
 import aqt
 from anki.hooks import wrap
 from aqt import gui_hooks, mw
-from aqt.qt import QAction, QKeySequence, QWidget, qconnect
+from aqt.qt import QAction, QKeySequence, QTimer, QWidget, qconnect
 from aqt.reviewer import Reviewer
 from aqt.toolbar import BottomWebView, TopWebView
 from aqt.utils import tooltip
@@ -80,6 +80,7 @@ DEFAULTS: dict[str, Any] = {
     # appearance
     "rating_palette": "standard",
     "rating_colors": {},
+    "color_rating_buttons": False,
     "sidebar_width": 105,
     "sidebar_collapsed": False,
     "sidebar_compact": False,
@@ -205,6 +206,7 @@ LIVE_KEYS: dict[str, tuple] = {
     "sidebar_native_indicators": (bool, None),
     "rating_palette": (str, {"standard", "colorblind", "custom"}),
     "rating_colors": (_valid_colors, None),
+    "color_rating_buttons": (bool, None),
     "sidebar_width": (int, range(70, 261)),
     "sidebar_collapsed": (bool, None),
     "sidebar_compact": (bool, None),
@@ -477,6 +479,15 @@ def _native_status(cids: list[int]) -> dict[int, tuple[int, int]]:
     except Exception:
         return {}
     return {cid: (int(fl), 1 if " marked " in f" {tags.lower()} " else 0) for cid, fl, tags in rows}
+
+
+def _on_theme_change() -> None:
+    """Anki's light/dark appearance changed (e.g. the device switched). Runs after Anki has updated the
+    page's night-mode classes, so "Follow Anki / system" and the card's colours stay in step (#3)."""
+    from aqt.theme import theme_manager
+
+    night = bool(theme_manager.night_mode)
+    QTimer.singleShot(100, _safe(lambda: mw.reviewer.web.eval(f"window.ExamBlock && ExamBlock.setNight({json.dumps(night)});")))
 
 
 def push_state(side: str | None = None) -> None:
@@ -1342,3 +1353,4 @@ def setup() -> None:
     gui_hooks.top_toolbar_did_init_links.append(_safe(_toolbar_links))
     gui_hooks.profile_will_close.append(_safe(_on_profile_close))
     gui_hooks.operation_did_execute.append(_safe(_on_operation))
+    gui_hooks.theme_did_change.append(_safe(_on_theme_change))

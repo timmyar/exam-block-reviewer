@@ -2776,3 +2776,168 @@ def scenario_answerscroll():
 
 
 SCENARIOS_EXTRA["answerscroll"] = scenario_answerscroll
+
+
+def scenario_resetloop():
+    """#2: Settings → Reset must ask exactly once, however often the page was re-rendered before."""
+    import importlib
+    dash = importlib.import_module("exam_block_reviewer.dashboard")
+    yield 1500
+    dismiss_dialogs()
+    cfg0 = dict(mw.addonManager.getConfig("exam_block_reviewer") or {})
+    dash.open_dashboard("settings")
+    d = dash._dlg
+    yield 4000
+    # a few ordinary setting changes (each re-renders the Settings page)
+    for _ in range(4):
+        yield ("jsw", d.web, "(function(){var c=document.querySelector('#view input[type=checkbox][data-k]'); c.checked=!c.checked; c.dispatchEvent(new Event('change',{bubbles:true})); return 1;})()")
+        yield 900
+    n = yield ("jsw", d.web, "(function(){window.__ebrConfirms=0; window.confirm=function(){window.__ebrConfirms++; return false;}; var b=document.querySelector('#view [data-reset=\"all\"]'); b.click(); return 1;})()")
+    yield 1500
+    n = yield ("jsw", d.web, "window.__ebrConfirms")
+    log(f"resetloop: confirms after one Reset click = {n}")
+    check("RESET (#2): one click on Restore defaults asks exactly once", n == 1, n)
+    n2 = yield ("jsw", d.web, "(function(){window.__ebrConfirms=0; document.querySelector('#view [data-reset=\"appearance\"]').click(); return 1;})()")
+    yield 1000
+    n2 = yield ("jsw", d.web, "window.__ebrConfirms")
+    check("RESET (#2): one click on a section's Reset asks exactly once", n2 == 1, n2)
+    mw.addonManager.writeConfig("exam_block_reviewer", cfg0)
+    finish()
+
+
+SCENARIOS_EXTRA["resetloop"] = scenario_resetloop
+
+
+def scenario_themefollow():
+    """#3: with Theme = Follow Anki / system, an AnKing-style Extra field must use the colours meant for the
+    current appearance (light or dark), also after the appearance changes while reviewing."""
+    from aqt.theme import Theme
+    m = ebr()
+    for _ in range(3):
+        yield 1500
+        dismiss_dialogs()
+    rev0 = revcount()
+    m.set_enabled(True)
+    m.set_many({"color_theme": "system"})
+    mw.set_theme(Theme.LIGHT)
+    mw.moveToState("review")
+    yield 2500
+    PROBE = r"""(function(){
+      if(!document.getElementById('ankx')){var st=document.createElement('style'); st.id='ankx';
+        st.textContent='#ebrx{color:rgb(26, 35, 126)} .nightMode #ebrx{color:rgb(159, 168, 218)}'; document.head.appendChild(st);}
+      var qa=document.getElementById('qa'); if(!document.getElementById('ebrx')){var e=document.createElement('div'); e.id='ebrx'; e.textContent='Extra'; qa.appendChild(e);}
+      var H=document.documentElement, cv=document.getElementById('ebr-scroll')||document.body;
+      return JSON.stringify({canvasDark:H.classList.contains('ebr-dark'), bodyNight:document.body.classList.contains('nightMode'),
+        extra:getComputedStyle(document.getElementById('ebrx')).color, bg:getComputedStyle(cv).backgroundColor});})()"""
+    NIGHT, DAY = "rgb(159, 168, 218)", "rgb(26, 35, 126)"
+
+    def show():
+        mw.reviewer._showQuestion()
+        yield 1200
+        mw.reviewer._showAnswer()
+        yield 1200
+
+    yield from show()
+    g = json.loads((yield ("js", PROBE))); log(f"themefollow light: {g}")
+    check("THEME (#3) follow, light: light canvas, light Extra colour", not g["canvasDark"] and g["extra"] == DAY, g)
+    mw.set_theme(Theme.DARK)          # appearance changes while a card is on screen
+    yield 1500
+    g = json.loads((yield ("js", PROBE))); log(f"themefollow ->dark live: {g}")
+    check("THEME (#3) follow, switched to dark while reviewing: dark canvas and dark-mode Extra colour", g["canvasDark"] and g["bodyNight"] and g["extra"] == NIGHT, g)
+    yield from show()
+    g = json.loads((yield ("js", PROBE))); log(f"themefollow dark next card: {g}")
+    check("THEME (#3) follow, dark, next card: dark canvas and dark-mode Extra colour", g["canvasDark"] and g["bodyNight"] and g["extra"] == NIGHT, g)
+    mw.set_theme(Theme.LIGHT)
+    yield 1500
+    g = json.loads((yield ("js", PROBE))); log(f"themefollow ->light live: {g}")
+    check("THEME (#3) follow, switched back to light: light canvas and light Extra colour", not g["canvasDark"] and not g["bodyNight"] and g["extra"] == DAY, g)
+    # Theme = Light keeps the card light even when Anki is dark (unchanged behaviour)
+    m.set_many({"color_theme": "default"})
+    mw.set_theme(Theme.DARK)
+    yield 1500
+    yield from show()
+    g = json.loads((yield ("js", PROBE))); log(f"theme light-in-dark: {g}")
+    check("THEME: Light theme with Anki dark still shows a light card (unchanged)", not g["canvasDark"] and not g["bodyNight"] and g["extra"] == DAY, g)
+    mw.set_theme(Theme.LIGHT)
+    check("THEME: no review recorded", revcount() == rev0, (revcount(), rev0))
+    finish()
+
+
+SCENARIOS_EXTRA["themefollow"] = scenario_themefollow
+
+
+def scenario_ratecolors():
+    """#4: rating buttons stay exam-style teal by default; the optional "Colour-code rating buttons" toggle
+    applies the selected sidebar palette (standard, colour-blind, custom) with readable labels."""
+    import importlib, re as _re
+    m = ebr()
+    for _ in range(3):
+        yield 1500
+        dismiss_dialogs()
+    col = mw.col
+    rev0 = revcount()
+    m.set_enabled(True)
+    m.set_many({"color_theme": "default", "rating_palette": "standard", "rating_colors": {}, "color_rating_buttons": False})
+    mw.moveToState("review")
+    yield 2500
+    mw.reviewer._showAnswer()
+    yield 1500
+    GET = r"""JSON.stringify(Array.from(document.querySelectorAll('#ebr-ratebox .ebr-proceed[data-ease]')).map(function(b){var s=getComputedStyle(b);return [b.dataset.ease,s.backgroundColor,s.color];}))"""
+
+    def rgb(s):
+        return tuple(int(x) for x in _re.findall(r"\d+", s)[:3])
+
+    def lum(c):
+        f = lambda v: (v / 255) / 12.92 if v / 255 <= 0.03928 else (((v / 255) + 0.055) / 1.055) ** 2.4
+        return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2])
+
+    def contrast(a, b):
+        la, lb = sorted((lum(a), lum(b)), reverse=True)
+        return (la + 0.05) / (lb + 0.05)
+
+    def hx(h):
+        return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+
+    b = json.loads((yield ("js", GET)))
+    log(f"ratecolors default: {b}")
+    check("RATE COLOURS (#4): default buttons are exam-style teal", len(b) == 4 and all(rgb(x[1]) == (44, 122, 140) for x in b), b)
+    STD = {"1": "#b42318", "2": "#8a5a00", "3": "#1e6b3a", "4": "#1f5aa6"}
+    CB = {"1": "#a63d00", "2": "#7a5d00", "3": "#00694a", "4": "#004f8c"}
+    CUSTOM = {"again": "#ff0000", "hard": "#ffeb3b", "good": "#2196f3", "easy": "#4caf50"}   # red / yellow / blue / green
+    CU = {"1": "#ff0000", "2": "#ffeb3b", "3": "#2196f3", "4": "#4caf50"}
+    for name, vals, want in (("standard", {"rating_palette": "standard"}, STD), ("colour-blind", {"rating_palette": "colorblind"}, CB),
+                             ("custom red/yellow/blue/green", {"rating_palette": "custom", "rating_colors": CUSTOM}, CU)):
+        for theme in ("default", "dark"):
+            m.set_many(dict(vals, color_rating_buttons=True, color_theme=theme))
+            yield 600
+            b = json.loads((yield ("js", GET)))
+            log(f"ratecolors {name}/{theme}: {b}")
+            check(f"RATE COLOURS (#4) {name}, {'dark' if theme == 'dark' else 'light'}: each button uses its palette colour",
+                  len(b) == 4 and all(rgb(x[1]) == hx(want[x[0]]) for x in b), b)
+            check(f"RATE COLOURS (#4) {name}, {'dark' if theme == 'dark' else 'light'}: label contrast ≥ 4.5:1",
+                  all(contrast(rgb(x[1]), rgb(x[2])) >= 4.5 for x in b), [(x[0], round(contrast(rgb(x[1]), rgb(x[2])), 2)) for x in b])
+    saved = mw.addonManager.getConfig("exam_block_reviewer") or {}
+    check("RATE COLOURS (#4): setting persists in the add-on config", saved.get("color_rating_buttons") is True and saved.get("rating_palette") == "custom", {k: saved.get(k) for k in ("color_rating_buttons", "rating_palette")})
+    # Settings page shows the renamed setting and the new toggle; "Reset section" turns it off again
+    dash = importlib.import_module("exam_block_reviewer.dashboard")
+    dash.open_dashboard("settings")
+    d = dash._dlg
+    yield 4000
+    r = json.loads((yield ("jsw", d.web, r"""JSON.stringify({label: document.body.textContent.indexOf('Sidebar rating colours') >= 0, toggle: !!document.querySelector('#view input[data-k=color_rating_buttons]'),
+        on: (document.querySelector('#view input[data-k=color_rating_buttons]')||{}).checked})""")))
+    check("RATE COLOURS (#4): Settings shows 'Sidebar rating colours' and the 'Colour-code rating buttons' toggle (on)", r["label"] and r["toggle"] and r["on"], r)
+    yield ("jsw", d.web, "(function(){window.confirm=function(){return true;}; document.querySelector('#view [data-reset=\"appearance\"]').click(); return 1;})()")
+    yield 1500
+    after = mw.addonManager.getConfig("exam_block_reviewer") or {}
+    check("RATE COLOURS (#4): Reset section turns colour-coded buttons off", after.get("color_rating_buttons") is False, after.get("color_rating_buttons"))
+    d.close()
+    yield 800
+    m.set_many({"color_theme": "default"})
+    yield 600
+    b = json.loads((yield ("js", GET)))
+    check("RATE COLOURS (#4): after reset the buttons are teal again", len(b) == 4 and all(rgb(x[1]) == (44, 122, 140) for x in b), b)
+    check("RATE COLOURS: no review recorded", revcount() == rev0, (revcount(), rev0))
+    finish()
+
+
+SCENARIOS_EXTRA["ratecolors"] = scenario_ratecolors

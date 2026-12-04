@@ -50,6 +50,7 @@ Highlights, strikeouts, flags and notes are session-only and are never written t
 |---|---|---|
 | `rating_palette` | `"standard"` | `standard`, `colorblind` or `custom` (uses `rating_colors`). |
 | `rating_colors` | `{}` | Custom colours, e.g. `{"again": "#b42318"}` (hex). |
+| `color_rating_buttons` | `false` | Colour the Again/Hard/Good/Easy buttons with the rating colours above. Off: exam-style teal buttons. |
 | `sidebar_width` | `105` | Sidebar width in pixels (70–260). |
 | `sidebar_compact`, `sidebar_collapsed` | `false` | Compact rows / collapse the sidebar. |
 | `accent_color` | `""` | Toolbar accent colour (hex); empty = default. |

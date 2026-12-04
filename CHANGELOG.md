@@ -3,6 +3,9 @@
 ## 1.1.1 (2026-12-04)
 - **Anki 26.09.5 support.** 1.1.0 was limited to Anki 26.09.4, so AnkiWeb refused to install it on Anki 26.09.5 ("Add-on not available for your Anki version"). The supported range is now 26.09.4–26.09.5. The 26.09.5 security fix (plain-text JavaScript dialogs) needs no add-on change and is not weakened.
 - **Scrolling with the keyboard or a page-turner remote:** ↓ ↑ Page Down, Page Up, Home and End now scroll the card (for example after revealing a long answer). Previously they did nothing unless you clicked the card first.
+- **Fixed: endless confirmation popups** when resetting settings (#2). Every redraw of a Study Analytics page added another copy of its click handlers, so one click on *Reset* could open dozens of confirmations. Each page now starts fresh, and *Reset* asks exactly once.
+- **Fixed: Theme → Follow Anki / system** (#3). In dark mode the card no longer loses Anki's dark-mode styling: AnKing's Extra field and other note-type colours now match the dark canvas. Switching the device's appearance while reviewing updates immediately.
+- **Rating colours** (#4). The setting is now called *Sidebar rating colours*. A new option, *Colour-code rating buttons* (off by default), colours Again/Hard/Good/Easy with the selected palette (standard, colour-blind or custom) and keeps the labels readable. With it off, the buttons look exactly as before.
 - Scheduling, FSRS, ratings and the collection are untouched, as before.
 
 ## 1.1.0 (2026-12-02)

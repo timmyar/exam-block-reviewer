@@ -367,7 +367,7 @@
     S.cfg = c;
     H.style.setProperty("--u-q-size", Math.round(16 * (c.text_scale || 100) / 100) + "px");
     if (S.night == null) S.night = H.classList.contains("night-mode") || document.body.classList.contains("nightMode");
-    const dark = c.color_theme === "dark" || (c.color_theme === "system" && S.night);
+    const dark = isDark(c);
     H.classList.toggle("ebr-dark", dark);
     H.classList.toggle("ebr-hide-strike", c.show_strikeout === false);
     H.classList.toggle("ebr-pin", c.pin_rating_buttons !== false);
@@ -399,7 +399,11 @@
     H.classList.toggle("ebr-hide-nflag", c.show_native_flag === false);
     H.classList.toggle("ebr-sb-native", !!c.sidebar_native_indicators);
     const pal = c.rating_palette === "custom" ? Object.assign({}, PALETTES.standard, c.rating_colors || {}) : (PALETTES[c.rating_palette] || PALETTES.standard);
-    ["again", "hard", "good", "easy"].forEach((k) => H.style.setProperty("--r-" + k, pal[k]));
+    ["again", "hard", "good", "easy"].forEach((k) => {
+      H.style.setProperty("--r-" + k, pal[k]);
+      H.style.setProperty("--r-" + k + "-fg", textOn(pal[k])); // readable label on a colour-coded button
+    });
+    H.classList.toggle("ebr-rate-colored", !!c.color_rating_buttons);
     if (+c.sidebar_width && +c.sidebar_width !== 105) H.style.setProperty("--u-side", Math.max(70, Math.min(260, +c.sidebar_width)) + "px");
     else H.style.removeProperty("--u-side");
     H.classList.toggle("ebr-sb-compact", !!c.sidebar_compact);
@@ -421,6 +425,12 @@
   const VIS = [["show_remaining_counts", "counts"], ["show_block_total", "blocktotal"], ["show_block_number", "blocknum"], ["show_card_position", "pos"],
     ["show_sidebar_numbers", "sbnum"], ["show_block_timer", "btimer"], ["show_session_timer", "stimer"], ["show_eta", "eta"],
     ["show_goal_progress", "goal"], ["show_intervals", "ivl"]];
+  // Black or white, whichever contrasts more with the given #rrggbb background (WCAG relative luminance).
+  function textOn(hex) {
+    const ch = (i) => { const v = parseInt(String(hex).slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    const L = 0.2126 * ch(1) + 0.7152 * ch(3) + 0.0722 * ch(5);
+    return (L + 0.05) / 0.05 > 1.05 / (L + 0.05) ? "#000" : "#fff";
+  }
   const PALETTES = {
     standard: { again: "#b42318", hard: "#8a5a00", good: "#1e6b3a", easy: "#1f5aa6" },
     colorblind: { again: "#a63d00", hard: "#7a5d00", good: "#00694a", easy: "#004f8c" },
@@ -1345,8 +1355,9 @@
     if (c) c.scrollTop = 0;
     closePop();
   }
+  function isDark(c) { return c.color_theme === "dark" || (c.color_theme === "system" && !!S.night); }
   function lightClass(bc) {
-    if (S.cfg.force_light_card_theme === false || S.cfg.color_theme === "dark") return bc;
+    if (S.cfg.force_light_card_theme === false || isDark(S.cfg)) return bc;
     return String(bc || "").split(/\s+/).filter((x) => x !== "nightMode" && x !== "night_mode").join(" ");
   }
   function report(kind, t0) {
@@ -1445,6 +1456,7 @@
     showReadonly: showReadonly,
     goLive: goLive,
     lockFromPython: lockNow,
+    setNight: (n) => { S.night = !!n; if (S.cfg) applyCfg(S.cfg); }, // Anki's appearance changed (#3)
     toast: toastMsg,
     reveal: revealProgress,
     support: showSupport,

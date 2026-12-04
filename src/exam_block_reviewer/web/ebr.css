@@ -216,6 +216,11 @@ html.ebr-on #ebr-ratebox {
 }
 html.ebr-on #ebr-ratebox .ebr-rate { display: flex; flex-direction: column; align-items: center; min-width: 64px; }
 html.ebr-on #ebr-ratebox .ebr-proceed { min-width: 64px; text-align: center; }
+/* Optional "Colour-code rating buttons" (off by default: exam-style teal) */
+html.ebr-on.ebr-rate-colored #ebr-ratebox .ebr-proceed[data-ease="1"] { background: var(--r-again); border-color: var(--r-again); color: var(--r-again-fg); }
+html.ebr-on.ebr-rate-colored #ebr-ratebox .ebr-proceed[data-ease="2"] { background: var(--r-hard); border-color: var(--r-hard); color: var(--r-hard-fg); }
+html.ebr-on.ebr-rate-colored #ebr-ratebox .ebr-proceed[data-ease="3"] { background: var(--r-good); border-color: var(--r-good); color: var(--r-good-fg); }
+html.ebr-on.ebr-rate-colored #ebr-ratebox .ebr-proceed[data-ease="4"] { background: var(--r-easy); border-color: var(--r-easy); color: var(--r-easy-fg); }
 html.ebr-on #ebr-ratebox .ebr-rate.ebr-default .ebr-proceed { outline: 1px dotted #000; outline-offset: 1px; }
 html.ebr-on #ebr-ratebox .ebr-ivl { font: 12px Arial, Helvetica, sans-serif; color: #444; margin-top: 4px; white-space: nowrap; }
 html.ebr-on.ebr-dark #ebr-ratebox .ebr-ivl { color: #bbb; }

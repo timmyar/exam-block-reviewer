@@ -78,7 +78,9 @@
     $$("#side button").forEach((b) => b.setAttribute("aria-current", b.dataset.p === D.page ? "page" : "false"));
     render();
   }
-  function setView(html) { const v = $("#view"); v.innerHTML = html; return v; }
+  // Each render gets a fresh #view: pages attach their listeners to it, and reusing the element made
+  // them pile up (one Reset click could open dozens of confirmations, #2).
+  function setView(html) { const old = $("#view"); const v = old.cloneNode(false); old.replaceWith(v); v.innerHTML = html; return v; }
   function loading(msg) { setView(`<div class="loading" role="status">${esc(msg || "Calculating from your review history…")}</div>`); }
   function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(D.tt); D.tt = setTimeout(() => el.classList.remove("on"), 2600); }
   function modal(html) {
@@ -517,8 +519,9 @@ ${tg("center_rating_buttons", "Center the rating buttons under the card")}
 <p class="fine">Position and text alignment are independent: you can center the card on screen and keep paragraphs left aligned. These settings only move the add-on's own containers and never change card templates or your collection.</p></div>
 <div class="lay-preview" aria-label="Live preview of the card layout">${layoutPreview(c)}</div></div></section>
 <section class="sect" data-sect="appearance"><h2>Sidebar, colours &amp; toolbar</h2>
-${sel("rating_palette", "Rating colours", [["standard", "Standard (red / amber / green / blue)"], ["colorblind", "Colour-blind friendly"], ["custom", "Custom…"]])}
+${sel("rating_palette", "Sidebar rating colours", [["standard", "Standard (red / amber / green / blue)"], ["colorblind", "Colour-blind friendly"], ["custom", "Custom…"]])}
 <div class="set custom-colors" data-s="custom rating colours" ${c.rating_palette === "custom" ? "" : "hidden"}>${RK.map((k) => `<label>${RL[k]} <input type="color" data-color="${k}" value="${(c.rating_colors || {})[k] || PAL.standard[k]}"></label>`).join(" ")}<span id="contrast" class="fine"></span></div>
+${tg("color_rating_buttons", "Colour-code rating buttons", "Again/Hard/Good/Easy use the colours above; off keeps the exam-style buttons")}
 <label class="set" data-s="sidebar width">Sidebar width <input type="range" min="70" max="260" data-k="sidebar_width" data-num="1" value="${c.sidebar_width || 105}"> <span id="sbw">${c.sidebar_width || 105}px</span></label>
 ${tg("sidebar_compact", "Compact sidebar (smaller rows, for small screens)")}${tg("sidebar_native_indicators", "Small Anki star/flag beside sidebar numbers")}${tg("sidebar_collapsed", "Collapse the sidebar")}
 <label class="set" data-s="accent colour">Accent colour <input type="color" id="accent" value="${c.accent_color || "#1d4a5a"}"> <button class="lnk" id="accent-reset">Default</button></label>
@@ -580,7 +583,7 @@ ${tg("show_strikeout", "Allow strike-outs (hold Alt while selecting card text)")
         const pv = $(".lay-preview"); if (pv) pv.innerHTML = layoutPreview(tmp);
       }
       if (e.target.dataset.k === "sidebar_width") $("#sbw").textContent = e.target.value + "px"; if (e.target.dataset.color) contrastCheck(); });
-    const SECTIONS = { progress: Object.keys(VIS_LABELS).concat(["progress_preset", "show_card_timer"]), layout: ["card_position", "question_max_width", "card_padding", "text_align", "center_rating_buttons"], appearance: ["show_native_mark", "show_native_flag", "sidebar_native_indicators", "sidebar_mode", "rating_palette", "rating_colors", "sidebar_width", "sidebar_compact", "sidebar_collapsed", "color_theme", "text_scale", "question_max_width", "accent_color", "reduced_motion", "show_labs_button", "show_notes_button", "show_calc_button", "pin_rating_buttons", "hide_side_panels", "toolbar_link"], blocks: ["block_size", "timer_mode", "block_minutes", "auto_pause_minutes", "break_minutes"], tools: ["confidence_prompt", "persist_notes", "record_review_times", "image_viewer"] };
+    const SECTIONS = { progress: Object.keys(VIS_LABELS).concat(["progress_preset", "show_card_timer"]), layout: ["card_position", "question_max_width", "card_padding", "text_align", "center_rating_buttons"], appearance: ["show_native_mark", "show_native_flag", "sidebar_native_indicators", "sidebar_mode", "rating_palette", "rating_colors", "color_rating_buttons", "sidebar_width", "sidebar_compact", "sidebar_collapsed", "color_theme", "text_scale", "question_max_width", "accent_color", "reduced_motion", "show_labs_button", "show_notes_button", "show_calc_button", "pin_rating_buttons", "hide_side_panels", "toolbar_link"], blocks: ["block_size", "timer_mode", "block_minutes", "auto_pause_minutes", "break_minutes"], tools: ["confidence_prompt", "persist_notes", "record_review_times", "image_viewer"] };
     v.addEventListener("click", async (e) => {
       const b = e.target.closest("button"); if (!b) return;
       const d = b.dataset;
